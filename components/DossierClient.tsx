@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   DollarSign, TrendingUp, GitBranch, Grid, Lock, Download,
   Share2, ExternalLink, RefreshCw, Sparkles, CheckCircle2, AlertTriangle, ArrowUpRight
@@ -14,7 +14,6 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const [copiedLink, setCopiedLink] = useState(false);
   const [agencyName, setAgencyName] = useState('');
 
-  // Check if user unlocked Pro (either via Stripe redirect ?pro=unlocked or local storage)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('pro') === 'unlocked') {
@@ -31,6 +30,57 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const posts = Array.isArray(audit.raw_posts) ? audit.raw_posts : [];
   const funnel = audit.funnel_stack || {};
   const dynamicPartner = getDynamicAffiliateRecommendation(audit);
+
+  // Compute Last-12 Median Views & Estimated Sponsored Post Value from raw_posts
+  const valuation = useMemo(() => {
+    const recentTwelve = posts.slice(0, 12);
+    const videoViews = recentTwelve
+      .map((p: any) => Number(p.views || 0))
+      .filter((v: number) => v > 0)
+      .sort((a: number, b: number) => a - b);
+
+    let medianViews = Number(audit.median_views_last_12 || 0);
+    if (medianViews === 0 && videoViews.length > 0) {
+      const mid = Math.floor(videoViews.length / 2);
+      medianViews =
+        videoViews.length % 2 !== 0
+          ? videoViews[mid]
+          : Math.round((videoViews[mid - 1] + videoViews[mid]) / 2);
+    }
+
+    const followersCount = Number(audit.followers_count || 0);
+    const engagementRate = Number(audit.engagement_rate || 0);
+    const lowerNiche = (audit.niche || '').toLowerCase();
+
+    let cpm = 22;
+    if (
+      lowerNiche.includes('finance') ||
+      lowerNiche.includes('saas') ||
+      lowerNiche.includes('investing') ||
+      lowerNiche.includes('business') ||
+      lowerNiche.includes('real estate')
+    ) {
+      cpm = 38;
+    } else if (
+      lowerNiche.includes('fitness') ||
+      lowerNiche.includes('skincare') ||
+      lowerNiche.includes('beauty') ||
+      lowerNiche.includes('agency') ||
+      lowerNiche.includes('marketing')
+    ) {
+      cpm = 28;
+    }
+
+    const erMultiplier = engagementRate >= 4 ? 1.3 : engagementRate >= 2 ? 1.1 : 0.9;
+    const effectiveReach = medianViews > 0 ? medianViews : Math.round(followersCount * 0.14);
+    const baseValue = Math.max(150, Math.round(((effectiveReach / 1000) * cpm * erMultiplier) / 50) * 50);
+
+    return {
+      medianViews,
+      rateLow: audit.est_sponsor_rate_low || Math.round((baseValue * 0.8) / 25) * 25,
+      rateHigh: audit.est_sponsor_rate_high || Math.round((baseValue * 1.25) / 25) * 25,
+    };
+  }, [audit, posts]);
 
   async function handleForceRefresh() {
     if (!isPro) {
@@ -166,29 +216,41 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           </div>
         </div>
 
-        {/* 4 Key KPI Metrics Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-800">
+        {/* 6 Key KPI Metrics Strip (Including Last-12 Median Views & Est. Sponsor Rate) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-8 pt-6 border-t border-slate-800">
           <div>
             <span className="text-xs text-slate-400 block">Followers</span>
-            <span className="text-xl sm:text-2xl font-extrabold text-white">
+            <span className="text-lg sm:text-xl font-extrabold text-white">
               {Number(audit.followers_count || 0).toLocaleString()}
             </span>
           </div>
           <div>
             <span className="text-xs text-slate-400 block">Engagement Rate</span>
-            <span className="text-xl sm:text-2xl font-extrabold text-emerald-400">
+            <span className="text-lg sm:text-xl font-extrabold text-emerald-400">
               {audit.engagement_rate}%
             </span>
           </div>
           <div>
+            <span className="text-xs text-slate-400 block">Last-12 Median Views</span>
+            <span className="text-lg sm:text-xl font-extrabold text-white">
+              {valuation.medianViews > 0 ? valuation.medianViews.toLocaleString() : 'N/A (Image)'}
+            </span>
+          </div>
+          <div>
+            <span className="text-xs text-slate-400 block">Est. Sponsor Value</span>
+            <span className="text-lg sm:text-xl font-extrabold text-emerald-300">
+              ${valuation.rateLow.toLocaleString()}–${valuation.rateHigh.toLocaleString()}
+            </span>
+          </div>
+          <div>
             <span className="text-xs text-slate-400 block">Ad Saturation</span>
-            <span className="text-xl sm:text-2xl font-extrabold text-amber-400">
+            <span className="text-lg sm:text-xl font-extrabold text-amber-400">
               {audit.ad_saturation_pct}%
             </span>
           </div>
           <div>
             <span className="text-xs text-slate-400 block">Funnel Stack</span>
-            <span className="text-base sm:text-lg font-bold text-sky-400 truncate block mt-0.5">
+            <span className="text-sm sm:text-base font-bold text-sky-400 truncate block mt-0.5">
               {funnel.bio_platform || 'Direct Link'}
             </span>
           </div>
@@ -428,7 +490,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       )}
 
-      {/* Persistent Dynamic Partner Recommendation Card (Always Visible Across All Tabs) */}
+      {/* Persistent Dynamic Partner Recommendation Card */}
       <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-sky-950/60 via-slate-900 to-slate-950 border border-sky-800/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
