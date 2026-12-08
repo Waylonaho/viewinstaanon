@@ -4,6 +4,59 @@ import { supabaseAdmin } from '@/lib/supabase';
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
+function computeValuationMetrics(params: {
+  posts: any[];
+  followersCount: number;
+  engagementRate: number;
+  niche: string;
+}) {
+  const { posts, followersCount, engagementRate, niche } = params;
+  const recentTwelve = posts.slice(0, 12);
+  const videoViews = recentTwelve
+    .map((p) => Number(p.views || 0))
+    .filter((v) => v > 0)
+    .sort((a, b) => a - b);
+
+  let medianViews = 0;
+  if (videoViews.length > 0) {
+    const mid = Math.floor(videoViews.length / 2);
+    medianViews =
+      videoViews.length % 2 !== 0
+        ? videoViews[mid]
+        : Math.round((videoViews[mid - 1] + videoViews[mid]) / 2);
+  }
+
+  const lowerNiche = (niche || '').toLowerCase();
+  let cpm = 22;
+  if (
+    lowerNiche.includes('finance') ||
+    lowerNiche.includes('saas') ||
+    lowerNiche.includes('investing') ||
+    lowerNiche.includes('business') ||
+    lowerNiche.includes('real estate')
+  ) {
+    cpm = 38;
+  } else if (
+    lowerNiche.includes('fitness') ||
+    lowerNiche.includes('skincare') ||
+    lowerNiche.includes('beauty') ||
+    lowerNiche.includes('agency') ||
+    lowerNiche.includes('marketing')
+  ) {
+    cpm = 28;
+  }
+
+  const erMultiplier = engagementRate >= 4 ? 1.3 : engagementRate >= 2 ? 1.1 : 0.9;
+  const effectiveReach = medianViews > 0 ? medianViews : Math.round(followersCount * 0.14);
+  const baseValue = Math.max(150, Math.round(((effectiveReach / 1000) * cpm * erMultiplier) / 50) * 50);
+
+  return {
+    median_views_last_12: medianViews,
+    est_sponsor_rate_low: Math.round((baseValue * 0.8) / 25) * 25,
+    est_sponsor_rate_high: Math.round((baseValue * 1.25) / 25) * 25,
+  };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -14,7 +67,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Please enter a valid public Instagram handle.' }, { status: 400 });
     }
 
-    // 1. Check Supabase Cache first (saves 100% of API & AI costs if searched within 7 days)
+    // 1. Check Supabase Cache first (saves API & AI costs if searched within 7 days)
     if (!forceRefresh) {
       const { data: cached } = await supabaseAdmin
         .from('audits')
@@ -25,12 +78,18 @@ export async function POST(req: NextRequest) {
       if (cached && cached.updated_at) {
         const ageHours = (Date.now() - new Date(cached.updated_at).getTime()) / (1000 * 60 * 60);
         if (ageHours < 168) {
-          return NextResponse.json({ source: 'cache', audit: cached });
+          const valuation = computeValuationMetrics({
+            posts: Array.isArray(cached.raw_posts) ? cached.raw_posts : [],
+            followersCount: Number(cached.followers_count || 0),
+            engagementRate: Number(cached.engagement_rate || 0),
+            niche: cached.niche || '',
+          });
+          return NextResponse.json({ source: 'cache', audit: { ...cached, ...valuation } });
         }
       }
     }
 
-    // 2. Fetch Public Profile + Recent Posts via ScrapeCreators (with 7d free cache fallback)
+    // 2. Fetch Public Profile + Recent Posts via ScrapeCreators (with 7d cache fallback)
     const scUrl = `https://api.scrapecreators.com/v1/instagram/profile?handle=${encodeURIComponent(rawUsername)}&cache_max_age=7d`;
     const scRes = await fetch(scUrl, {
       headers: { 'x-api-key': process.env.SCRAPECREATORS_API_KEY || '' },
@@ -80,7 +139,7 @@ export async function POST(req: NextRequest) {
       };
     });
 
-    // Calculate baseline Engagement Rate & isolate 2.5x+ Outliers
+    // Calculate baseline Engagement Rate & isolate outliers
     const totalInteractions = normalizedPosts.reduce((sum: number, p: any) => sum + p.likes + p.comments, 0);
     const avgInteractions = normalizedPosts.length > 0 ? totalInteractions / normalizedPosts.length : 0;
     const engagementRate = followersCount > 0 ? Number(((avgInteractions / followersCount) * 100).toFixed(2)) : 0;
@@ -148,7 +207,7 @@ Instructions:
 2. Calculate ad_saturation_pct (0-100) based on sponsored tags (#ad, #partner), discount codes, or affiliate CTAs.
 3. Extract all detected_sponsors (tagged brands, promo codes, affiliate links).
 4. Pick the top 3 performing posts (highest likes/views relative to average) and provide outlier_breakdowns with hook_pattern, why_it_worked, and a fill-in-the-blank stealable_template.
-5. Analyze funnel_stack: identify the link-in-bio platform (e.g., Stan Store, Linktree, Shopify, Custom Domain), whether they use ManyChat-style DM triggers (e.g., "Comment WORD"), list the dm_keywords, and summarize their primary_offer.`;
+5. Analyze funnel_stack: identify the link-in-bio platform (e.g., Beacons.ai, Systeme.io, Linktree, Shopify, Custom Domain), whether they use ManyChat-style DM triggers (e.g., "Comment WORD"), list the dm_keywords, and summarize their primary_offer.`;
 
     const aiResult = await model.generateContent(prompt);
     const analysis = JSON.parse(aiResult.response.text());
@@ -189,7 +248,14 @@ Instructions:
     // 4. Upsert into Supabase (powers pSEO /audit/[username] pages automatically)
     await supabaseAdmin.from('audits').upsert(auditRecord, { onConflict: 'username' });
 
-    return NextResponse.json({ source: 'live', audit: auditRecord });
+    const valuation = computeValuationMetrics({
+      posts: normalizedPosts,
+      followersCount,
+      engagementRate,
+      niche: auditRecord.niche,
+    });
+
+    return NextResponse.json({ source: 'live', audit: { ...auditRecord, ...valuation } });
   } catch (err: any) {
     console.error('Audit Error:', err);
     return NextResponse.json({ error: 'Analysis failed. Please try again in a moment.' }, { status: 500 });
