@@ -3,7 +3,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import {
   DollarSign, TrendingUp, GitBranch, Grid, Lock, Download,
-  Share2, ExternalLink, RefreshCw, Sparkles, CheckCircle2, AlertTriangle, ArrowUpRight
+  Share2, ExternalLink, RefreshCw, Sparkles, CheckCircle2,
+  AlertTriangle, ArrowUpRight, Wand2, Copy, Check
 } from 'lucide-react';
 import { getDynamicAffiliateRecommendation } from '@/lib/affiliates';
 
@@ -13,6 +14,13 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const [refreshing, setRefreshing] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [agencyName, setAgencyName] = useState('');
+
+  // Hook Remix state keyed by outlier card index
+  const [remixNiche, setRemixNiche] = useState<Record<number, string>>({});
+  const [remixLoading, setRemixLoading] = useState<Record<number, boolean>>({});
+  const [remixResults, setRemixResults] = useState<Record<number, any[]>>({});
+  const [remixError, setRemixError] = useState<Record<number, string>>({});
+  const [copiedRemixKey, setCopiedRemixKey] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -31,7 +39,6 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const funnel = audit.funnel_stack || {};
   const dynamicPartner = getDynamicAffiliateRecommendation(audit);
 
-  // Compute Last-12 Median Views & Estimated Sponsored Post Value from raw_posts
   const valuation = useMemo(() => {
     const recentTwelve = posts.slice(0, 12);
     const videoViews = recentTwelve
@@ -81,6 +88,40 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
       rateHigh: audit.est_sponsor_rate_high || Math.round((baseValue * 1.25) / 25) * 25,
     };
   }, [audit, posts]);
+
+  async function handleRemixHook(idx: number, item: any) {
+    const targetNiche = (remixNiche[idx] || '').trim();
+    if (!targetNiche) {
+      setRemixError((prev) => ({ ...prev, [idx]: 'Enter your niche or offer above first.' }));
+      return;
+    }
+
+    setRemixLoading((prev) => ({ ...prev, [idx]: true }));
+    setRemixError((prev) => ({ ...prev, [idx]: '' }));
+
+    try {
+      const res = await fetch('/api/hook-remix', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targetNiche,
+          hookPattern: item.hook_pattern,
+          stealableTemplate: item.stealable_template,
+          whyItWorked: item.why_it_worked,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setRemixError((prev) => ({ ...prev, [idx]: data.error || 'Failed to remix hook.' }));
+      } else {
+        setRemixResults((prev) => ({ ...prev, [idx]: data.variations || [] }));
+      }
+    } catch {
+      setRemixError((prev) => ({ ...prev, [idx]: 'Network error. Please try again.' }));
+    } finally {
+      setRemixLoading((prev) => ({ ...prev, [idx]: false }));
+    }
+  }
 
   async function handleForceRefresh() {
     if (!isPro) {
@@ -133,7 +174,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-      {/* White-Label Print Header (Only shows when Agency exports PDF) */}
+      {/* White-Label Print Header */}
       {agencyName && (
         <div className="hidden print:flex justify-between items-center border-b border-slate-300 pb-4 mb-6 text-slate-900">
           <span className="font-bold text-lg">{agencyName} — Competitive Intelligence Audit</span>
@@ -216,7 +257,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           </div>
         </div>
 
-        {/* 6 Key KPI Metrics Strip (Including Last-12 Median Views & Est. Sponsor Rate) */}
+        {/* 6 Key KPI Metrics Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-8 pt-6 border-t border-slate-800">
           <div>
             <span className="text-xs text-slate-400 block">Followers</span>
@@ -257,7 +298,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       </div>
 
-      {/* White-Label Agency Customizer Bar (Pro Feature) */}
+      {/* White-Label Agency Customizer Bar */}
       {isPro && (
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3.5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
           <span className="text-xs text-slate-300 font-medium">
@@ -374,11 +415,12 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       )}
 
-      {/* TAB 2: VIRAL OUTLIER HOOKS */}
+      {/* TAB 2: VIRAL OUTLIER HOOKS + 1-CLICK NICHE REMIX */}
       {activeTab === 'outliers' && (
         <div className="space-y-4">
           {outliers.map((item: any, idx: number) => {
             const locked = !isPro && idx >= 1;
+            const variations = remixResults[idx] || [];
             return (
               <div key={idx} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
                 <div className={locked ? 'blur-md opacity-30 select-none' : ''}>
@@ -397,20 +439,103 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 mb-4">{item.why_it_worked}</p>
 
-                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
                       Stealable Fill-in-the-Blank Template
                     </span>
                     <p className="text-sm font-mono text-emerald-300">{item.stealable_template}</p>
                   </div>
+
+                  {/* Interactive 1-Click Hook Remix Bar */}
+                  {!locked && (
+                    <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/90 space-y-3 print:hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                          <Wand2 className="w-3.5 h-3.5 text-rose-400" />
+                          Remix This Viral Hook for Your Niche
+                        </span>
+                        <span className="text-[10px] text-slate-500">Generates 3 Reel Hooks</span>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={remixNiche[idx] || ''}
+                          onChange={(e) =>
+                            setRemixNiche((prev) => ({ ...prev, [idx]: e.target.value }))
+                          }
+                          placeholder="Enter your niche (e.g., B2B SaaS, Fitness Coaching, Skincare)"
+                          className="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-rose-500"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemixHook(idx, item)}
+                          disabled={Boolean(remixLoading[idx])}
+                          className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-60 text-white text-xs font-bold whitespace-nowrap transition cursor-pointer"
+                        >
+                          {remixLoading[idx] ? 'Remixing...' : 'Generate 3 Hooks'}
+                        </button>
+                      </div>
+
+                      {remixError[idx] && (
+                        <p className="text-xs text-rose-400">{remixError[idx]}</p>
+                      )}
+
+                      {variations.length > 0 && (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                          {variations.map((v: any, vIdx: number) => {
+                            const copyId = `${idx}-${vIdx}`;
+                            const fullText = `Hook: ${v.spoken_hook}\nOn-Screen Text: ${v.on_screen_text}\nCTA: ${v.cta_line}`;
+                            return (
+                              <div
+                                key={vIdx}
+                                className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-2.5"
+                              >
+                                <div className="space-y-1.5">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                                      {v.angle}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        navigator.clipboard.writeText(fullText);
+                                        setCopiedRemixKey(copyId);
+                                        setTimeout(() => setCopiedRemixKey(null), 2000);
+                                      }}
+                                      className="text-[11px] text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                                    >
+                                      {copiedRemixKey === copyId ? (
+                                        <Check className="w-3 h-3 text-emerald-400" />
+                                      ) : (
+                                        <Copy className="w-3 h-3" />
+                                      )}
+                                      {copiedRemixKey === copyId ? 'Copied' : 'Copy'}
+                                    </button>
+                                  </div>
+                                  <p className="text-xs font-bold text-white">"{v.spoken_hook}"</p>
+                                  <p className="text-[11px] text-sky-300">
+                                    Overlay: <span className="font-mono">{v.on_screen_text}</span>
+                                  </p>
+                                </div>
+                                <p className="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+                                  CTA: {v.cta_line}
+                                </p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {locked && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 p-6 text-center">
                     <Lock className="w-6 h-6 text-rose-500 mb-2" />
-                    <p className="text-sm font-bold text-white mb-1">Unlock All Outlier Hook Breakdowns & Templates</p>
+                    <p className="text-sm font-bold text-white mb-1">Unlock All Outlier Hook Breakdowns &amp; Niche Remixers</p>
                     <p className="text-xs text-slate-400 mb-4 max-w-md">
-                      Upgrade to Solo or Agency Pass to inspect every viral outlier and copy fill-in-the-blank templates.
+                      Upgrade to Solo or Agency Pass to inspect every viral outlier and generate unlimited custom niche hook remixes.
                     </p>
                     <a
                       href="/#pricing"
@@ -518,7 +643,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         <div id="upgrade-banner" className="mt-6 bg-gradient-to-r from-rose-950/70 via-slate-900 to-slate-950 border border-rose-500/40 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 print:hidden">
           <div>
             <h3 className="text-xl font-extrabold text-white mb-1">
-              Want the Full 90-Day Audit & White-Label Client PDF?
+              Want the Full 90-Day Audit &amp; White-Label Client PDF?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
               Unlock all blurred sponsors, every 3x+ viral Reel hook template, raw CSV exports, and branded agency pitch decks.
@@ -533,7 +658,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       )}
 
-      {/* Programmatic SEO Internal Linking Mesh (Crawled by Googlebot) */}
+      {/* Programmatic SEO Internal Linking Mesh */}
       {relatedAudits.length > 0 && (
         <section className="mt-16 pt-8 border-t border-slate-800/80 print:hidden">
           <h2 className="text-base font-bold text-white mb-4">
