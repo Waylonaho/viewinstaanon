@@ -1,47 +1,92 @@
+import BrandMark from '@/components/BrandMark';
+
 const STRIPE_PORTAL_URL = 'https://billing.stripe.com/p/login/28E14n6FFd3fgpK8K52VG00';
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-slate-800/80 py-8 px-4 mt-16 text-xs text-slate-500 print:hidden">
-      <div className="max-w-6xl mx-auto space-y-4">
-        <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-2 text-slate-400 pb-4 border-b border-slate-900">
-          <span className="text-slate-600 font-semibold">Industry Benchmarks:</span>
-          <a href="/niche/d2c-fitness-supplements" className="hover:text-white transition">Fitness &amp; Supplements</a>
-          <a href="/niche/skincare-beauty-cosmetics" className="hover:text-white transition">Skincare &amp; Beauty</a>
-          <a href="/niche/b2b-saas-ai-tools" className="hover:text-white transition">B2B SaaS &amp; AI</a>
-          <a href="/niche/ecommerce-fashion-apparel" className="hover:text-white transition">Fashion &amp; Apparel</a>
-          <a href="/niche/personal-finance-investing" className="hover:text-white transition">Finance &amp; Investing</a>
-          <a href="/niche/digital-marketing-growth-agencies" className="hover:text-white transition">Marketing Agencies</a>
-        </div>
-
-        <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-2 text-slate-400 pb-4 border-b border-slate-900">
-          <span className="text-slate-600 font-semibold">Compare Alternatives:</span>
-          <a href="/vs/hypeauditor" className="hover:text-white transition">HypeAuditor Alternative</a>
-          <a href="/vs/modash" className="hover:text-white transition">Modash Alternative</a>
-          <a href="/vs/sprout-social" className="hover:text-white transition">Sprout Social Alternative</a>
-          <a href="/vs/social-blade" className="hover:text-white transition">Social Blade Alternative</a>
-        </div>
-
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} ViewInstaAnon. Zero-footprint public social intelligence.</p>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-5 text-slate-400">
-            <a href="/restore-pro" className="text-rose-400 hover:text-rose-300 font-medium transition">
-              Restore Pro Pass
+    <footer className="w-full border-t border-white/[0.07] bg-[#08080a] pt-14 pb-10 px-4 sm:px-6 mt-24 text-xs text-zinc-500 print:hidden">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.06]">
+          {/* Brand Column */}
+          <div className="md:col-span-4 space-y-3.5">
+            <a href="/" className="inline-flex items-center gap-2.5">
+              <BrandMark size={24} />
+              <span className="text-base font-bold tracking-[-0.03em] text-zinc-100">
+                ViewInsta<span className="text-rose-500">Anon</span>
+              </span>
             </a>
-            <a
-              href={STRIPE_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-300 hover:text-white font-medium transition"
-            >
-              Manage Billing / Subscription
-            </a>
-            <a href="/about" className="hover:text-white transition">About &amp; Disclosure</a>
-            <a href="/privacy" className="hover:text-white transition">Privacy</a>
-            <a href="/terms" className="hover:text-white transition">Terms</a>
-            <a href="/opt-out" className="hover:text-white transition">Opt-Out</a>
-            <a href="/sitemap.xml" className="hover:text-white transition">Sitemap</a>
+            <p className="text-xs text-zinc-400 leading-relaxed max-w-xs">
+              Public Instagram account research for brand partnerships, agency media buyers, and independent creators. No account login required.
+            </p>
+            <p className="font-mono text-[11px] text-zinc-500">
+              Operated by Waysales LLC • partners@viewinstaanon.com
+            </p>
           </div>
+
+          {/* Column 1: Industry Benchmarks */}
+          <div className="md:col-span-3 space-y-2.5">
+            <h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">
+              Industry Indexes
+            </h3>
+            <ul className="space-y-2 text-zinc-400">
+              <li><a href="/niche/d2c-fitness-supplements" className="hover:text-zinc-100 transition">D2C Fitness &amp; Supplements</a></li>
+              <li><a href="/niche/skincare-beauty-cosmetics" className="hover:text-zinc-100 transition">Skincare &amp; Cosmetics</a></li>
+              <li><a href="/niche/b2b-saas-ai-tools" className="hover:text-zinc-100 transition">B2B SaaS &amp; AI</a></li>
+              <li><a href="/niche/ecommerce-fashion-apparel" className="hover:text-zinc-100 transition">Fashion &amp; Apparel</a></li>
+              <li><a href="/niche/personal-finance-investing" className="hover:text-zinc-100 transition">Finance &amp; Investing</a></li>
+              <li><a href="/niche/digital-marketing-growth-agencies" className="hover:text-zinc-100 transition">Growth Agencies</a></li>
+            </ul>
+          </div>
+
+          {/* Column 2: Tools & Comparisons */}
+          <div className="md:col-span-3 space-y-2.5">
+            <h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">
+              Research &amp; Tools
+            </h3>
+            <ul className="space-y-2 text-zinc-400">
+              <li><a href="/compare" className="hover:text-zinc-100 transition">Side-by-Side Account Compare</a></li>
+              <li><a href="/tools/bio-grader" className="hover:text-zinc-100 transition">Bio Conversion Grader</a></li>
+              <li><a href="/tools/safe-zone" className="hover:text-zinc-100 transition">Reels Safe-Zone Overlay</a></li>
+              <li><a href="/tools/utm-stripper" className="hover:text-zinc-100 transition">Tracking Link Cleaner</a></li>
+              <li><a href="/vs/hypeauditor" className="hover:text-zinc-100 transition">vs. HypeAuditor</a></li>
+              <li><a href="/vs/modash" className="hover:text-zinc-100 transition">vs. Modash</a></li>
+            </ul>
+          </div>
+
+          {/* Column 3: Account & Legal */}
+          <div className="md:col-span-2 space-y-2.5">
+            <h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">
+              Account &amp; Legal
+            </h3>
+            <ul className="space-y-2 text-zinc-400">
+              <li>
+                <a href="/restore-pro" className="text-rose-400 hover:text-rose-300 font-medium transition">
+                  Restore Pro Access
+                </a>
+              </li>
+              <li>
+                <a
+                  href={STRIPE_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-zinc-100 transition"
+                >
+                  Manage Billing
+                </a>
+              </li>
+              <li><a href="/about" className="hover:text-zinc-100 transition">Methodology &amp; Disclosure</a></li>
+              <li><a href="/privacy" className="hover:text-zinc-100 transition">Privacy Policy</a></li>
+              <li><a href="/terms" className="hover:text-zinc-100 transition">Terms of Service</a></li>
+              <li><a href="/opt-out" className="hover:text-zinc-100 transition">Data Opt-Out</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-zinc-500">
+          <p>© {new Date().getFullYear()} Waysales LLC. All rights reserved. Not affiliated with Instagram or Meta.</p>
+          <a href="/sitemap.xml" className="font-mono hover:text-zinc-300 transition">
+            sitemap.xml
+          </a>
         </div>
       </div>
     </footer>
