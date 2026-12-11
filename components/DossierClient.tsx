@@ -4,9 +4,11 @@ import { useState, useEffect, useMemo } from 'react';
 import {
   DollarSign, TrendingUp, GitBranch, Grid, Lock, Download,
   Share2, ExternalLink, RefreshCw, Sparkles, CheckCircle2,
-  AlertTriangle, ArrowUpRight, Wand2, Copy, Check
+  AlertTriangle, ArrowUpRight, Wand2, Copy, Check, CreditCard
 } from 'lucide-react';
 import { getDynamicAffiliateRecommendation } from '@/lib/affiliates';
+
+const STRIPE_PORTAL_URL = 'https://billing.stripe.com/p/login/28E14n6FFd3fgpK8K52VG00';
 
 export default function DossierClient({ audit, relatedAudits }: { audit: any; relatedAudits: any[] }) {
   const [activeTab, setActiveTab] = useState<'sponsors' | 'outliers' | 'funnel' | 'posts'>('sponsors');
@@ -194,9 +196,20 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                 {audit.niche || 'Creator & Brand'}
               </span>
               {isPro && (
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  PRO UNLOCKED
-                </span>
+                <>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    PRO UNLOCKED
+                  </span>
+                  <a
+                    href={STRIPE_PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition print:hidden"
+                  >
+                    <CreditCard className="w-3 h-3 text-slate-400" />
+                    Manage Billing
+                  </a>
+                </>
               )}
             </div>
 
@@ -325,7 +338,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           }`}
         >
           <DollarSign className="w-4 h-4" />
-          Monetization & Sponsors ({sponsors.length})
+          Monetization &amp; Sponsors ({sponsors.length})
         </button>
 
         <button
@@ -349,7 +362,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           }`}
         >
           <GitBranch className="w-4 h-4" />
-          Bio & DM Funnel Spy
+          Bio &amp; DM Funnel Spy
         </button>
 
         <button
@@ -369,7 +382,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
       {activeTab === 'sponsors' && (
         <div className="space-y-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-1">Detected Brand Deals, Promo Codes & Affiliate Links</h2>
+            <h2 className="text-lg font-bold text-white mb-1">Detected Brand Deals, Promo Codes &amp; Affiliate Links</h2>
             <p className="text-xs text-slate-400 mb-6">
               Forensic scan of recent captions and bio links to identify commercial saturation and brand conflicts.
             </p>
