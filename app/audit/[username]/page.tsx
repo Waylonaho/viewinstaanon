@@ -16,14 +16,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .single();
 
   if (!audit) {
-    return { title: `@${clean} Instagram Audit & X-Ray`, robots: { index: false, follow: true } };
+    return { title: `@${clean} Instagram Account Report`, robots: { index: false, follow: true } };
   }
 
   const isEnriched = Number(audit.followers_count || 0) > 0;
 
   return {
-    title: `@${audit.username} Instagram X-Ray: ${audit.engagement_rate}% ER, Sponsors & Viral Hooks`,
-    description: `Forensic Instagram audit for ${audit.display_name} (@${audit.username}). View ${audit.ad_saturation_pct}% ad saturation breakdown, top viral Reel hooks, and bio funnel tech stack.`,
+    title: `@${audit.username} Instagram Report: ${audit.engagement_rate}% ER, Sponsors & Reach`,
+    description: `Public Instagram account report for ${audit.display_name} (@${audit.username}). Review ${audit.ad_saturation_pct}% ad saturation, top-performing Reel hooks, and bio conversion links.`,
     robots: isEnriched ? { index: true, follow: true } : { index: false, follow: true },
     alternates: {
       canonical: `https://viewinstaanon.com/audit/${audit.username}`,
