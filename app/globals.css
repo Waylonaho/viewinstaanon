@@ -1,6 +1,71 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #18181c;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(244, 63, 94, 0.08), transparent),
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Precision tabular figures for all metrics, rates, and prices */
+.font-mono,
+[data-metric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle institutional card surface */
+.surface-card {
+  background: linear-gradient(180deg, rgba(24, 24, 28, 0.72) 0%, rgba(17, 17, 20, 0.92) 100%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.surface-card-hover {
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-strong);
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Executive White-Paper Print Stylesheet for Agency PDF Exports */
 @media print {
   header,
   footer,
@@ -8,27 +73,32 @@
     display: none !important;
   }
 
+  html,
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    background-image: none !important;
+    color: #09090b !important;
+    font-size: 11pt !important;
   }
 
   .print-only {
     display: block !important;
   }
 
+  .surface-card,
   .print-card {
-    background: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    color: #0f172a !important;
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    color: #09090b !important;
     break-inside: avoid;
   }
 
   .print-dark-text {
-    color: #0f172a !important;
+    color: #09090b !important;
   }
 
   .print-muted-text {
-    color: #475569 !important;
+    color: #52525b !important;
   }
 }
