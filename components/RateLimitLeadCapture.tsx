@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Clock, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function RateLimitLeadCapture({
   username,
@@ -42,60 +42,55 @@ export default function RateLimitLeadCapture({
   }
 
   return (
-    <div className="surface-card border-amber-500/30 rounded-2xl p-6 text-left space-y-4">
-      <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
-          <Clock className="w-4 h-4" />
-        </div>
-        <div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400 block">
-            High Lookup Volume • Priority Queue Available
-          </span>
-          <h3 className="text-base font-bold text-zinc-100 mt-0.5">
-            Live Data Fetch Delayed for @{cleanHandle || 'this account'}
-          </h3>
-          <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-            {reason ||
-              'Public upstream endpoints are temporarily throttled. Enter your email below and we will deliver the completed sponsorship, median-view, and hook report as soon as it finishes indexing.'}
-          </p>
-        </div>
+    <div className="surface-card border-amber-500/40 p-6 text-left space-y-4">
+      <div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-amber-400 block mb-1">
+          Priority Queue Open
+        </span>
+        <h3 className="text-base font-bold text-zinc-100">
+          Live lookup delayed for @{cleanHandle || 'this account'}
+        </h3>
+        <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+          {reason ||
+            'Public endpoints are temporarily rate-limited. Leave your email and we will send the completed report as soon as indexing finishes.'}
+        </p>
       </div>
 
       {submittedMsg ? (
-        <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-center gap-2.5 text-xs text-emerald-300">
+        <div className="p-3.5 bg-emerald-950/30 border border-emerald-500/30 flex items-center gap-2.5 text-xs text-emerald-300">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{submittedMsg}</span>
         </div>
       ) : (
-        <form onSubmit={handleQueueSubmit} className="flex flex-col sm:flex-row gap-2.5">
+        <form onSubmit={handleQueueSubmit} className="flex flex-col sm:flex-row border border-white/[0.16] bg-[#09090b]">
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@agency.com"
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/[0.1] text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+            className="flex-1 px-3.5 py-2.5 bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+            className="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-colors cursor-pointer"
           >
-            {submitting ? 'Queuing...' : 'Email Me This Report'}
+            {submitting ? 'Queuing...' : 'Email Me Report'}
           </button>
         </form>
       )}
 
       {errMsg && <p className="text-xs text-rose-400">{errMsg}</p>}
 
-      <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
-        <span>Or inspect an already-indexed sample report immediately:</span>
-        <div className="flex items-center gap-3 font-mono">
-          <a href="/audit/hubermanlab" className="text-zinc-300 hover:text-rose-400 inline-flex items-center gap-1">
-            @hubermanlab <ArrowRight className="w-3 h-3" />
+      <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>Or inspect an indexed report now:</span>
+        <div className="flex items-center gap-4 font-mono">
+          <a href="/audit/hubermanlab" className="text-zinc-300 hover:text-rose-400 underline underline-offset-4">
+            @hubermanlab
           </a>
-          <a href="/audit/hormozi" className="text-zinc-300 hover:text-rose-400 inline-flex items-center gap-1">
-            @hormozi <ArrowRight className="w-3 h-3" />
+          <a href="/audit/hormozi" className="text-zinc-300 hover:text-rose-400 underline underline-offset-4">
+            @hormozi
           </a>
         </div>
       </div>
