@@ -1,4 +1,4 @@
-export default function BrandMark({ size = 28 }: { size?: number }) {
+export default function BrandMark({ size = 24 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -14,29 +14,20 @@ export default function BrandMark({ size = 28 }: { size?: number }) {
         y="1"
         width="30"
         height="30"
-        rx="8"
-        fill="#121215"
-        stroke="rgba(255,255,255,0.12)"
-        strokeWidth="1.25"
-      />
-      {/* Outer precision lens ring */}
-      <circle
-        cx="16"
-        cy="16"
-        r="9.25"
+        fill="#09090b"
         stroke="rgba(255,255,255,0.22)"
         strokeWidth="1.25"
       />
-      {/* Aperture diagonal blades */}
-      <path
-        d="M11.2 11.2L20.8 20.8M20.8 11.2L16.8 15.2"
-        stroke="#F43F5E"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+      <rect
+        x="7"
+        y="7"
+        width="18"
+        height="18"
+        stroke="rgba(255,255,255,0.16)"
+        strokeWidth="1"
       />
-      {/* Core optical focal point */}
-      <circle cx="16" cy="16" r="2.6" fill="#FAFAFA" />
-      <circle cx="22.5" cy="9.5" r="1.5" fill="#F43F5E" />
+      <path d="M7 25L25 7" stroke="#E11D48" strokeWidth="1.75" />
+      <rect x="13" y="13" width="6" height="6" fill="#FAFAFA" />
     </svg>
   );
 }
