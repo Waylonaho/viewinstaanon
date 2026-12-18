@@ -13,6 +13,7 @@ import {
   MoreHorizontal,
 } from 'lucide-react';
 import { AFFILIATE_LINKS } from '@/lib/affiliates';
+import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
 
 export default function SafeZonePage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -123,10 +124,10 @@ export default function SafeZonePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
-          <a
+          <TrackedAffiliateLink
+            partner="opusclip"
             href={AFFILIATE_LINKS.opusclip}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="safe_zone_tool"
             className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
@@ -140,12 +141,12 @@ export default function SafeZonePage() {
             <span className="font-mono text-[11px] font-bold text-rose-500 whitespace-nowrap inline-flex items-center gap-1 shrink-0 mt-1">
               Try Free <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </TrackedAffiliateLink>
 
-          <a
+          <TrackedAffiliateLink
+            partner="metricool"
             href={AFFILIATE_LINKS.metricool}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="safe_zone_tool"
             className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
@@ -159,7 +160,7 @@ export default function SafeZonePage() {
             <span className="font-mono text-[11px] font-bold text-sky-400 whitespace-nowrap inline-flex items-center gap-1 shrink-0 mt-1">
               Start Free <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </div>
     </div>
