@@ -54,13 +54,13 @@ export default function CompareCreatorsPage() {
       const [dataA, dataB] = await Promise.all([resA.json(), resB.json()]);
 
       if (!resA.ok || !dataA.audit) {
-        setError(dataA.error || `Could not retrieve public profile data for @${cleanA}.`);
+        setError(dataA.error || `Could not pull public data for @${cleanA}.`);
         setLoading(false);
         return;
       }
 
       if (!resB.ok || !dataB.audit) {
-        setError(dataB.error || `Could not retrieve public profile data for @${cleanB}.`);
+        setError(dataB.error || `Could not pull public data for @${cleanB}.`);
         setLoading(false);
         return;
       }
@@ -68,7 +68,7 @@ export default function CompareCreatorsPage() {
       setProfileA(dataA.audit);
       setProfileB(dataB.audit);
     } catch {
-      setError('Connection interrupted while comparing accounts. Please try again.');
+      setError('Connection dropped while comparing accounts. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -82,21 +82,21 @@ export default function CompareCreatorsPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div className="max-w-2xl mb-10">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-rose-400 block mb-2">
-          Side-by-Side Account Benchmark
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block mb-2">
+          Side-by-Side Check
         </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.035em] text-zinc-50 mb-3 leading-[1.08]">
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-50 mb-3 leading-[1.06]">
           Compare Two Instagram Accounts
         </h1>
         <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          Evaluate two creators or competing brand accounts head-to-head across engagement rate, last-12 median Reel views, estimated post pricing, and sponsorship load.
+          Put any two public accounts next to each other to compare real views, engagement, rough post prices, and how often they post ads.
         </p>
       </div>
 
       {/* Dual Handle Input Form */}
-      <form onSubmit={handleSubmit} className="surface-card rounded-2xl p-5 sm:p-6 mb-6">
+      <form onSubmit={handleSubmit} className="surface-card p-5 sm:p-6 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
-          <div className="md:col-span-4 flex items-center bg-[#09090b] border border-white/[0.09] rounded-xl px-3.5">
+          <div className="md:col-span-4 flex items-center bg-[#09090b] border border-white/[0.14] px-3.5">
             <span className="font-mono text-zinc-500 text-sm select-none">@</span>
             <input
               type="text"
@@ -114,7 +114,7 @@ export default function CompareCreatorsPage() {
             </span>
           </div>
 
-          <div className="md:col-span-4 flex items-center bg-[#09090b] border border-white/[0.09] rounded-xl px-3.5">
+          <div className="md:col-span-4 flex items-center bg-[#09090b] border border-white/[0.14] px-3.5">
             <span className="font-mono text-zinc-500 text-sm select-none">@</span>
             <input
               type="text"
@@ -130,16 +130,16 @@ export default function CompareCreatorsPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-semibold text-sm transition cursor-pointer"
+              className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-[0.05em] transition-colors cursor-pointer"
             >
-              {loading ? 'Comparing...' : 'Compare'}
+              {loading ? 'Checking...' : 'Compare'}
             </button>
           </div>
         </div>
 
         {/* Preset Matchups */}
-        <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/[0.06] text-xs text-zinc-500">
-          <span>Quick matchups:</span>
+        <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/[0.08] text-xs text-zinc-500">
+          <span>Try a pair:</span>
           {[
             ['hubermanlab', 'peterattiamd'],
             ['hormozi', 'garyvee'],
@@ -150,7 +150,7 @@ export default function CompareCreatorsPage() {
               type="button"
               onClick={() => runComparison(a, b)}
               disabled={loading}
-              className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.07] text-zinc-300 border border-white/[0.07] transition cursor-pointer"
+              className="font-mono text-[11px] px-2.5 py-1 bg-[#09090b] hover:bg-zinc-900 text-zinc-300 border border-white/[0.1] transition-colors cursor-pointer"
             >
               @{a} vs @{b}
             </button>
@@ -159,25 +159,25 @@ export default function CompareCreatorsPage() {
       </form>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-200 text-xs sm:text-sm mb-8">
+        <div className="p-4 bg-rose-950/30 border border-rose-500/40 text-rose-200 text-xs sm:text-sm mb-8">
           {error}
         </div>
       )}
 
       {/* Side-by-Side Comparison Table */}
       {profileA && profileB && (
-        <div className="surface-card rounded-2xl overflow-hidden shadow-2xl">
+        <div className="surface-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.08] bg-[#09090b]/90">
-                  <th className="p-4 font-mono text-[11px] uppercase tracking-wider text-zinc-500 w-1/3">
-                    Metric
+                <tr className="border-b border-white/[0.09] bg-[#09090b]">
+                  <th className="p-4 font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-500 w-1/3">
+                    What We Checked
                   </th>
-                  <th className="p-4 w-1/3">
+                  <th className="p-4 w-1/3 border-l border-white/[0.09]">
                     <a
                       href={`/audit/${profileA.username}`}
-                      className="font-mono text-sm font-bold text-zinc-50 hover:text-rose-400 inline-flex items-center gap-1"
+                      className="font-mono text-sm font-bold text-zinc-50 hover:text-rose-500 inline-flex items-center gap-1"
                     >
                       @{profileA.username} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
@@ -185,10 +185,10 @@ export default function CompareCreatorsPage() {
                       {profileA.niche || 'Creator'}
                     </span>
                   </th>
-                  <th className="p-4 w-1/3">
+                  <th className="p-4 w-1/3 border-l border-white/[0.09]">
                     <a
                       href={`/audit/${profileB.username}`}
-                      className="font-mono text-sm font-bold text-zinc-50 hover:text-rose-400 inline-flex items-center gap-1"
+                      className="font-mono text-sm font-bold text-zinc-50 hover:text-rose-500 inline-flex items-center gap-1"
                     >
                       @{profileB.username} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
@@ -198,92 +198,92 @@ export default function CompareCreatorsPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] text-sm">
+              <tbody className="divide-y divide-white/[0.08] text-sm">
                 <tr>
-                  <td className="p-4 text-zinc-400">Audience Size</td>
-                  <td className="p-4 font-mono font-semibold text-zinc-100">
+                  <td className="p-4 text-zinc-400">Followers</td>
+                  <td className="p-4 border-l border-white/[0.09] font-mono font-bold text-zinc-100">
                     {Number(profileA.followers_count || 0).toLocaleString()}
                   </td>
-                  <td className="p-4 font-mono font-semibold text-zinc-100">
+                  <td className="p-4 border-l border-white/[0.09] font-mono font-bold text-zinc-100">
                     {Number(profileB.followers_count || 0).toLocaleString()}
                   </td>
                 </tr>
                 <tr>
                   <td className="p-4 text-zinc-400">Engagement Rate</td>
-                  <td className="p-4 font-mono font-bold text-emerald-400">
+                  <td className="p-4 border-l border-white/[0.09] font-mono font-bold text-emerald-400">
                     {profileA.engagement_rate ?? 0}%
                   </td>
-                  <td className="p-4 font-mono font-bold text-emerald-400">
+                  <td className="p-4 border-l border-white/[0.09] font-mono font-bold text-emerald-400">
                     {profileB.engagement_rate ?? 0}%
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 text-zinc-400">Last-12 Median Views</td>
-                  <td className="p-4 font-mono text-zinc-100">
+                  <td className="p-4 text-zinc-400">Typical Views (Last 12)</td>
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-zinc-100">
                     {Number(profileA.median_views_last_12 || 0) > 0
                       ? Number(profileA.median_views_last_12).toLocaleString()
-                      : 'Image Feed'}
+                      : 'Photos only'}
                   </td>
-                  <td className="p-4 font-mono text-zinc-100">
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-zinc-100">
                     {Number(profileB.median_views_last_12 || 0) > 0
                       ? Number(profileB.median_views_last_12).toLocaleString()
-                      : 'Image Feed'}
+                      : 'Photos only'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 text-zinc-400">Est. Sponsored Post Range</td>
-                  <td className="p-4 font-mono text-emerald-300">
+                  <td className="p-4 text-zinc-400">Rough Price Per Post</td>
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-emerald-300">
                     ${Number(profileA.est_sponsor_rate_low || 0).toLocaleString()}–$
                     {Number(profileA.est_sponsor_rate_high || 0).toLocaleString()}
                   </td>
-                  <td className="p-4 font-mono text-emerald-300">
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-emerald-300">
                     ${Number(profileB.est_sponsor_rate_low || 0).toLocaleString()}–$
                     {Number(profileB.est_sponsor_rate_high || 0).toLocaleString()}
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 text-zinc-400">Paid Ad Saturation</td>
-                  <td className="p-4 font-mono text-amber-400">
+                  <td className="p-4 text-zinc-400">Ad Posts Share</td>
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-amber-400">
                     {profileA.ad_saturation_pct ?? 0}%
                   </td>
-                  <td className="p-4 font-mono text-amber-400">
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-amber-400">
                     {profileB.ad_saturation_pct ?? 0}%
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 text-zinc-400">Bio Funnel Infrastructure</td>
-                  <td className="p-4 font-mono text-xs text-sky-400">
+                  <td className="p-4 text-zinc-400">Bio Link Type</td>
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-xs text-sky-400">
                     {profileA.funnel_stack?.bio_platform || 'Direct URL'}
                   </td>
-                  <td className="p-4 font-mono text-xs text-sky-400">
+                  <td className="p-4 border-l border-white/[0.09] font-mono text-xs text-sky-400">
                     {profileB.funnel_stack?.bio_platform || 'Direct URL'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 text-zinc-400">Comment-to-DM Automation</td>
-                  <td className="p-4 text-xs text-zinc-200">
-                    {profileA.funnel_stack?.uses_dm_automation ? 'Active Triggers' : 'None Detected'}
+                  <td className="p-4 text-zinc-400">Auto-DM Comment Triggers</td>
+                  <td className="p-4 border-l border-white/[0.09] text-xs text-zinc-200">
+                    {profileA.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
                   </td>
-                  <td className="p-4 text-xs text-zinc-200">
-                    {profileB.funnel_stack?.uses_dm_automation ? 'Active Triggers' : 'None Detected'}
+                  <td className="p-4 border-l border-white/[0.09] text-xs text-zinc-200">
+                    {profileB.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
                   </td>
                 </tr>
-                <tr className="bg-[#09090b]/50">
-                  <td className="p-4 text-xs text-zinc-500">Full Account Reports</td>
-                  <td className="p-4">
+                <tr className="bg-[#09090b]">
+                  <td className="p-4 font-mono text-[11px] uppercase text-zinc-500">Full Reports</td>
+                  <td className="p-4 border-l border-white/[0.09]">
                     <a
                       href={`/audit/${profileA.username}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 hover:text-rose-300"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-500 hover:underline"
                     >
-                      Open @{profileA.username} Report <ArrowRight className="w-3.5 h-3.5" />
+                      Open @{profileA.username} <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   </td>
-                  <td className="p-4">
+                  <td className="p-4 border-l border-white/[0.09]">
                     <a
                       href={`/audit/${profileB.username}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 hover:text-rose-300"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-500 hover:underline"
                     >
-                      Open @{profileB.username} Report <ArrowRight className="w-3.5 h-3.5" />
+                      Open @{profileB.username} <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   </td>
                 </tr>
