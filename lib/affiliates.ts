@@ -1,4 +1,5 @@
 export interface AffiliateRecommendation {
+  partnerKey: keyof typeof AFFILIATE_LINKS;
   partnerName: string;
   badge: string;
   headline: string;
@@ -39,20 +40,21 @@ export function getDynamicAffiliateRecommendation(audit: {
   const bioPlatform = (audit.funnel_stack?.bio_platform || '').toLowerCase();
   const primaryOffer = (audit.funnel_stack?.primary_offer || '').toLowerCase();
 
-  // 1. High-follower brand/creator vetting or heavy sponsorship saturation -> HypeAuditor (20%-50% commission)
+  // 1. High-follower brand/creator vetting or heavy ad load -> HypeAuditor
   if (followers >= 100000 || adPct >= 20) {
     return {
+      partnerKey: 'hypeauditor',
       partnerName: 'HypeAuditor',
-      badge: 'Enterprise Vetting & Fraud Audit',
-      headline: 'Run Deep Audience Authenticity & Multi-Platform Influencer Checks',
+      badge: 'Audience Fraud & Vetting',
+      headline: 'Check fake followers before paying for a sponsored post',
       description:
-        'Before signing sponsorship retainers on high-reach accounts, verify fake-follower ratios, audience demographics, and historical campaign ROI with HypeAuditor.',
-      ctaText: 'Audit Audience on HypeAuditor',
+        'For bigger accounts or heavy ad feeds, double-check real audience demographics and fake-follower scores on HypeAuditor before signing a deal.',
+      ctaText: 'Check on HypeAuditor',
       url: AFFILIATE_LINKS.hypeauditor,
     };
   }
 
-  // 2. Coaches, courses, fitness, skincare, or digital product funnels -> Systeme.io (60% lifetime recurring)
+  // 2. Coaches, courses, fitness, skincare, or digital product funnels -> Systeme.io
   if (
     primaryOffer.includes('course') ||
     primaryOffer.includes('coaching') ||
@@ -62,17 +64,18 @@ export function getDynamicAffiliateRecommendation(audit: {
     niche.includes('coaching')
   ) {
     return {
+      partnerKey: 'systemeio',
       partnerName: 'Systeme.io',
-      badge: 'All-in-One Funnel & Course Engine',
-      headline: 'Launch High-Converting Sales Funnels, Courses & Email Automation Free',
+      badge: 'Funnels & Courses',
+      headline: 'Put your funnel, course, and emails in one free tool',
       description:
-        'Replace fragmented bio tools with a single funnel builder, digital storefront, and automated email sequence engineered for creator monetization.',
-      ctaText: 'Build Free Funnel on Systeme.io',
+        'Skip paying for four separate link tools. Build your landing page, sell downloads, and run automated emails inside Systeme.io.',
+      ctaText: 'Build Free on Systeme.io',
       url: AFFILIATE_LINKS.systemeio,
     };
   }
 
-  // 3. Finance, B2B SaaS, or Creator Economy educators -> Beehiiv (50%-60% recurring)
+  // 3. Finance, B2B SaaS, or Creator Economy educators -> Beehiiv
   if (
     niche.includes('finance') ||
     niche.includes('saas') ||
@@ -81,12 +84,13 @@ export function getDynamicAffiliateRecommendation(audit: {
     niche.includes('business')
   ) {
     return {
+      partnerKey: 'beehiiv',
       partnerName: 'Beehiiv',
-      badge: 'Audience Ownership Stack',
-      headline: 'Convert Instagram Traffic Into an Owned Newsletter Asset',
+      badge: 'Newsletter Setup',
+      headline: 'Move Instagram followers onto an email list you own',
       description:
-        'Accounts in this vertical generate significantly higher LTV when moving followers off rented social algorithms into a monetized newsletter funnel.',
-      ctaText: 'Launch Free on Beehiiv',
+        'Accounts in this category earn more when they pull viewers off the feed and into a simple weekly newsletter with built-in sponsors.',
+      ctaText: 'Start Free on Beehiiv',
       url: AFFILIATE_LINKS.beehiiv,
     };
   }
@@ -99,36 +103,39 @@ export function getDynamicAffiliateRecommendation(audit: {
     bioPlatform.includes('linktr.ee')
   ) {
     return {
+      partnerKey: 'beacons',
       partnerName: 'Beacons.ai',
-      badge: 'Creator Storefront & Media Kit',
-      headline: 'Upgrade Your Link-in-Bio Into a Monetized Creator Storefront',
+      badge: 'Bio Store & Media Kit',
+      headline: 'Turn your bio link into a simple mobile shop',
       description:
-        'Capture brand deals with an auto-updating media kit, sell digital downloads, and convert profile visitors on mobile in minutes.',
-      ctaText: 'Claim Free Beacons Storefront',
+        'Add an auto-updating media kit for sponsors, sell digital products, and stop losing mobile clicks on a plain link list.',
+      ctaText: 'Get Free Beacons Store',
       url: AFFILIATE_LINKS.beacons,
     };
   }
 
-  // 5. Strong viral Reel outliers or high engagement -> OpusClip (25% recurring)
+  // 5. Strong viral Reel outliers or high engagement -> OpusClip
   if (outliers.length >= 2 || er >= 2.5) {
     return {
+      partnerKey: 'opusclip',
       partnerName: 'OpusClip',
-      badge: 'Viral Reel Multiplier',
-      headline: 'Turn Long-Form Videos Into High-Retention Reels in 1 Click',
+      badge: 'Video Clipping',
+      headline: 'Turn long videos into vertical Reels in one click',
       description:
-        'This account wins with high-velocity short-form hooks. Use AI clipping, dynamic captions, and virality scoring to publish 10x more Reels per week.',
+        'This account gets most of its reach from short clips. Use OpusClip to auto-cut, caption, and post more Reels without hours of editing.',
       ctaText: 'Try OpusClip Free',
       url: AFFILIATE_LINKS.opusclip,
     };
   }
 
-  // 6. Default growth, scheduling & competitor reporting -> Metricool (25%-50% recurring)
+  // 6. Default growth, scheduling & competitor reporting -> Metricool
   return {
+    partnerKey: 'metricool',
     partnerName: 'Metricool',
-    badge: 'All-in-One Social & Competitor Suite',
-    headline: 'Schedule Reels, Track Competitors & Automate Client Reports',
+    badge: 'Scheduling & Reports',
+    headline: 'Schedule Reels and track competitors in one place',
     description:
-      'Manage Instagram publishing, best-time-to-post analytics, and multi-channel competitor benchmarks from a single free dashboard.',
+      'Plan Instagram posts for when your audience is online and pull clean reports across channels on Metricool’s free plan.',
     ctaText: 'Start Free With Metricool',
     url: AFFILIATE_LINKS.metricool,
   };
