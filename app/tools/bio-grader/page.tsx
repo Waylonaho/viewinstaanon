@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Copy, Check, ArrowUpRight, Layers, Mail, Store } from 'lucide-react';
 import { AFFILIATE_LINKS } from '@/lib/affiliates';
+import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
 
 export default function BioGraderPage() {
   const [bio, setBio] = useState('');
@@ -137,10 +138,10 @@ export default function BioGraderPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.09]">
-          <a
+          <TrackedAffiliateLink
+            partner="beacons"
             href={AFFILIATE_LINKS.beacons}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="bio_grader_tool"
             className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
@@ -156,12 +157,12 @@ export default function BioGraderPage() {
             <span className="font-mono text-[11px] font-bold text-sky-400 inline-flex items-center gap-1">
               Open Free <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </TrackedAffiliateLink>
 
-          <a
+          <TrackedAffiliateLink
+            partner="systemeio"
             href={AFFILIATE_LINKS.systemeio}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="bio_grader_tool"
             className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
@@ -177,12 +178,12 @@ export default function BioGraderPage() {
             <span className="font-mono text-[11px] font-bold text-sky-400 inline-flex items-center gap-1">
               Build Free <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </TrackedAffiliateLink>
 
-          <a
+          <TrackedAffiliateLink
+            partner="beehiiv"
             href={AFFILIATE_LINKS.beehiiv}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            placement="bio_grader_tool"
             className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
@@ -198,7 +199,7 @@ export default function BioGraderPage() {
             <span className="font-mono text-[11px] font-bold text-sky-400 inline-flex items-center gap-1">
               Start Free <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-          </a>
+          </TrackedAffiliateLink>
         </div>
       </div>
     </div>
