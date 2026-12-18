@@ -45,36 +45,36 @@ export default function UtmStripperPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-rose-400 block mb-2">
-        URL Hygiene Utility
+      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block mb-2">
+        Free Link Tool
       </span>
-      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-zinc-50 mb-2">
-        Social Share &amp; UTM Parameter Cleaner
+      <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-50 mb-2">
+        Instagram &amp; UTM Link Cleaner
       </h1>
       <p className="text-sm text-zinc-400 leading-relaxed mb-8">
-        Copying a link inside Instagram or TikTok appends share identifiers like{' '}
-        <code className="font-mono text-rose-400">?igsh=...</code> that tie shared URLs back to your account. Paste any link below to strip tracking parameters locally.
+        When you copy a link inside Instagram or TikTok, it tacks on tags like{' '}
+        <code className="font-mono text-rose-500">?igsh=...</code> that can tie the link back to your account. Paste any URL below to strip those tags right in your browser.
       </p>
 
-      <div className="surface-card rounded-2xl p-6 space-y-5">
+      <div className="surface-card p-6 space-y-5">
         <div>
-          <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
-            Paste Tracked Social URL
+          <label className="font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400 block mb-1.5">
+            Paste Link
           </label>
           <input
             type="url"
             value={rawUrl}
             onChange={(e) => cleanLink(e.target.value)}
             placeholder="https://www.instagram.com/reel/C8xYz123/?igsh=MzRlODBiNWFlZA=="
-            className="w-full px-4 py-3 rounded-xl bg-[#09090b] border border-white/[0.1] font-mono text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+            className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.14] font-mono text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
           />
         </div>
 
         {cleanedUrl && (
-          <div className="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/30 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                Clean Canonical URL
+          <div className="p-4 bg-[#09090b] border border-emerald-500/40 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-emerald-400">
+                Clean Link
               </span>
               {removedParams.length > 0 && (
                 <span className="font-mono text-[11px] text-zinc-400">
@@ -91,7 +91,7 @@ export default function UtmStripperPage() {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 2000);
                 }}
-                className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-[0.05em] flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
