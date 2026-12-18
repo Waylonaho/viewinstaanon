@@ -8,71 +8,71 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Methodology, Partner Media Kit & FTC Disclosure',
+  title: 'How It Works, Media Kit & Affiliate Disclosure',
   description:
-    'Data methodology, partner media kit, B2B software integration placements, and FTC editorial disclosure for ViewInstaAnon (Waysales LLC).',
+    'How ViewInstaAnon calculates Instagram stats, partner placements, and FTC disclosure for Waysales LLC.',
 };
 
 export default function AboutAndMediaKitPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
       {/* Header */}
-      <section className="surface-card rounded-3xl p-8 sm:p-12">
+      <section className="surface-card p-8 sm:p-12">
         <div className="max-w-3xl space-y-5">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-rose-400 block">
-            Methodology &amp; Partner Media Kit • 2026
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block">
+            How It Works &amp; Media Kit • 2026
           </span>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.035em] text-zinc-50 leading-[1.08]">
-            Transparent Public Instagram Research for Brands &amp; Agencies
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-50 leading-[1.06]">
+            Plain-English Instagram Research With No Login Required
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-            <strong>ViewInstaAnon</strong> (operated by <strong>Waysales LLC</strong>) provides public Instagram creator and brand diagnostics without requiring OAuth account connections. Media buyers, D2C founders, and creators use our reports to verify engagement consistency, inspect historical sponsorships, and benchmark link-in-bio funnels.
+            <strong>ViewInstaAnon</strong> (run by <strong>Waysales LLC</strong>) lets brands, creators, and small teams check any public Instagram account without connecting their own login. You can see typical Reel views, past brand deals, and where bio links actually go.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="mailto:partners@viewinstaanon.com?subject=Partnership%20Inquiry%20%E2%80%94%20ViewInstaAnon"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold transition"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold uppercase tracking-[0.05em] transition-colors"
             >
               <Mail className="w-4 h-4" />
               partners@viewinstaanon.com
             </a>
             <a
               href="#methodology"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.1] text-xs sm:text-sm font-semibold transition"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 border border-white/[0.14] text-xs font-bold uppercase tracking-[0.05em] transition-colors"
             >
-              Read Data Methodology
+              How We Do the Math
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>
 
         {/* Coverage Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/[0.07]">
-          <div className="p-4 rounded-2xl bg-[#09090b] border border-white/[0.06]">
-            <span className="text-xs text-zinc-500 block">Indexed Coverage</span>
-            <span className="font-mono text-2xl sm:text-3xl font-extrabold text-zinc-50 mt-1 block">500+</span>
-            <span className="text-[11px] text-emerald-400 mt-1 block">Public brand &amp; creator reports</span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.09] mt-10">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+            <span className="font-mono text-[10px] uppercase text-zinc-500 block">Accounts Checked</span>
+            <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">500+</span>
+            <span className="text-[11px] text-emerald-400 mt-1 block">Public brands &amp; creators</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#09090b] border border-white/[0.06]">
-            <span className="text-xs text-zinc-500 block">Tracked Verticals</span>
-            <span className="font-mono text-2xl sm:text-3xl font-extrabold text-zinc-50 mt-1 block">10 Indexes</span>
-            <span className="text-[11px] text-sky-400 mt-1 block">D2C, SaaS, Finance, Beauty &amp; more</span>
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+            <span className="font-mono text-[10px] uppercase text-zinc-500 block">Categories</span>
+            <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">10 Lists</span>
+            <span className="text-[11px] text-sky-400 mt-1 block">Fitness, SaaS, Finance, Beauty &amp; more</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#09090b] border border-white/[0.06]">
-            <span className="text-xs text-zinc-500 block">Browser Utilities</span>
-            <span className="font-mono text-2xl sm:text-3xl font-extrabold text-zinc-50 mt-1 block">4 Tools</span>
-            <span className="text-[11px] text-amber-400 mt-1 block">Compare, Bio Grader, Safe-Zone, URL</span>
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+            <span className="font-mono text-[10px] uppercase text-zinc-500 block">Free Tools</span>
+            <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">4 Tools</span>
+            <span className="text-[11px] text-amber-400 mt-1 block">Compare, Bio Grader, Safe-Zone, Links</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#09090b] border border-white/[0.06]">
-            <span className="text-xs text-zinc-500 block">Account Access</span>
-            <span className="font-mono text-2xl sm:text-3xl font-extrabold text-zinc-50 mt-1 block">No Login</span>
-            <span className="text-[11px] text-rose-400 mt-1 block">Public metadata analysis only</span>
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+            <span className="font-mono text-[10px] uppercase text-zinc-500 block">Instagram Login</span>
+            <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">None</span>
+            <span className="text-[11px] text-rose-500 mt-1 block">Public profiles only</span>
           </div>
         </div>
       </section>
@@ -80,40 +80,40 @@ export default function AboutAndMediaKitPage() {
       {/* Methodology Section */}
       <section id="methodology" className="space-y-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-rose-400 block mb-1">
-            Calculation Standards
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-zinc-500 block mb-1">
+            The Math
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-zinc-50">
-            How Each Report Metric Is Computed
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-zinc-50">
+            How every number on a report is figured out
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="surface-card rounded-2xl p-6 space-y-2">
-            <h3 className="text-sm font-bold text-zinc-100">1. Last-12 Median Reel Views</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+            <h3 className="text-sm font-bold text-zinc-100">1. Typical views (last 12 posts)</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Arithmetic averages on short-form video are easily distorted by a single viral outlier. We sort video play counts across the most recent 12 posts and take the statistical median to reflect predictable baseline reach.
+              One lucky viral Reel can throw off a normal average by 10x. We sort the last 12 video view counts and pick the middle number so you see what a normal post actually gets.
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-6 space-y-2">
-            <h3 className="text-sm font-bold text-zinc-100">2. Estimated Sponsored Post Valuation</h3>
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+            <h3 className="text-sm font-bold text-zinc-100">2. Rough price per post</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Indicative deliverable ranges combine median effective reach with category CPM tiers ($22 general D2C, $28 fitness/beauty/agency, $38 finance/B2B SaaS) and an engagement-rate multiplier.
+              We multiply typical reach by standard category rates ($22 general brands, $28 fitness/beauty/agencies, $38 finance/B2B software) and adjust slightly for engagement.
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-6 space-y-2">
-            <h3 className="text-sm font-bold text-zinc-100">3. Paid Ad Saturation Percentage</h3>
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+            <h3 className="text-sm font-bold text-zinc-100">3. How often they post ads</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              We inspect recent post captions and tags for explicit sponsorship disclosures (#ad, #partner), recurring affiliate codes, and commercial brand callouts to quantify commercial inventory share.
+              We read recent captions for #ad tags, #partner tags, discount codes, and brand callouts to show what share of their feed is paid promo.
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-6 space-y-2">
-            <h3 className="text-sm font-bold text-zinc-100">4. Outlier Hook Multiplier</h3>
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+            <h3 className="text-sm font-bold text-zinc-100">4. Standout hooks</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Each post’s combined interactions are divided by the account’s rolling baseline to surface posts outperforming normal cadence by 2.2x to 4x+ and isolate their opening hook structure.
+              We compare each post against the account&apos;s usual likes and views to flag posts that jumped 2.2x to 4x+ higher, then break down the opening line that grabbed attention.
             </p>
           </div>
         </div>
@@ -122,121 +122,121 @@ export default function AboutAndMediaKitPage() {
       {/* Partner Integration Placements */}
       <section id="placements" className="space-y-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-sky-400 block mb-1">
-            Software Partnerships
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-zinc-500 block mb-1">
+            Partnerships
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-zinc-50">
-            Contextual Workflow Placements
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-zinc-50">
+            Where partner tools appear
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-            We recommend vetted creator-economy and marketing SaaS tools at the exact point a user identifies a workflow gap.
+            We suggest helpful creator and marketing software right where a user runs into a gap.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                Placement 01 • Account Reports
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                01 • Account Reports
               </span>
               <h3 className="text-base font-bold text-zinc-100 pt-1">
-                Diagnostic Stack Recommendations
+                Suggested Tools Inside Reports
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Inside every <code className="font-mono text-zinc-300">/audit/[username]</code> report, our routing logic evaluates funnel gaps (such as missing DM automation or link-in-bio storefronts) and surfaces the matching software partner.
+                On every <code className="font-mono text-zinc-300">/audit/[username]</code> page, we look at what an account is missing (like DM automation or a link-in-bio store) and point to a tool that fits.
               </p>
             </div>
             <a
               href="/audit/hormozi"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 transition"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-sky-400 hover:underline"
             >
-              View Live Account Report <ExternalLink className="w-3.5 h-3.5" />
+              See a Live Report <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div className="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Placement 02 • Comparison Hubs
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                02 • Comparison Pages
               </span>
               <h3 className="text-base font-bold text-zinc-100 pt-1">
-                Software Alternative &amp; Category Pages
+                Tool Comparisons &amp; Category Lists
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Dedicated comparison guides (<code className="font-mono text-zinc-300">/vs/hypeauditor</code>, <code className="font-mono text-zinc-300">/vs/modash</code>, <code className="font-mono text-zinc-300">/vs/sprout-social</code>) and 10 vertical benchmark leaderboards.
+                Side-by-side alternative pages (<code className="font-mono text-zinc-300">/vs/hypeauditor</code>, <code className="font-mono text-zinc-300">/vs/modash</code>, <code className="font-mono text-zinc-300">/vs/sprout-social</code>) plus 10 category leaderboards.
               </p>
             </div>
             <a
               href="/vs/hypeauditor"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-emerald-400 hover:underline"
             >
-              View Comparison Page <ExternalLink className="w-3.5 h-3.5" />
+              See a Comparison Page <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
       </section>
 
       {/* Compliance & FTC Disclosure */}
-      <section className="surface-card rounded-3xl p-8 sm:p-10 space-y-6">
+      <section className="surface-card p-8 sm:p-10 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-zinc-50">
-              Compliance, Traffic Policy &amp; FTC Disclosure
+              Rules, Privacy &amp; Affiliate Disclosure
             </h2>
             <p className="text-xs text-zinc-400">
-              Adherence to partner program terms, search quality guidelines, and FTC 16 CFR Part 255.
+              Straight talk on how we run ads, handle public data, and make money.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.06] flex items-start gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-white/[0.09]">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09] flex items-start gap-3">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-zinc-100">No Brand-Term Bidding</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-zinc-100">No Trademark Ad Bidding</h3>
               <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                We do not bid on partner trademarks, brand terms, or misspellings in paid search campaigns, nor do we use forced redirects or cookie-stuffing scripts.
+                We don&apos;t bid on partner brand names or misspellings in search ads, and we don&apos;t use sneaky redirects.
               </p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.06] flex items-start gap-3">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09] flex items-start gap-3">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-zinc-100">Public Data &amp; Opt-Out Controls</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-zinc-100">Public Data &amp; Easy Removal</h3>
               <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                All metrics are calculated from publicly accessible profile data, with self-service profile removal available anytime via our Opt-Out page.
+                Every report only uses public profile info. If you want your own handle taken down, use the Opt-Out page anytime.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#09090b] border border-white/[0.06] text-xs text-zinc-300 leading-relaxed space-y-2">
-          <p className="font-mono font-semibold text-zinc-100 uppercase tracking-wider text-[11px]">
-            FTC Affiliate &amp; Editorial Disclosure
+        <div className="p-5 bg-[#09090b] border border-white/[0.09] text-xs text-zinc-300 leading-relaxed space-y-2">
+          <p className="font-mono font-bold text-zinc-100 uppercase tracking-[0.06em] text-[11px]">
+            FTC Affiliate Disclosure
           </p>
           <p>
-            ViewInstaAnon is an independent software and analytics publication owned and operated by <strong>Waysales LLC</strong>. Certain outbound links to third-party creator tools and marketing software across our reports, comparison pages, and utilities are affiliate or referral links. If you click a partner link and subscribe to a paid plan, Waysales LLC may earn a referral commission at no extra cost to you.
+            ViewInstaAnon is run by <strong>Waysales LLC</strong>. Some links to third-party creator and marketing tools on this site are affiliate or referral links. If you click one and buy a paid plan, Waysales LLC may earn a commission at no extra cost to you.
           </p>
           <p className="text-zinc-500">
-            Commercial partnerships never alter our engagement formulas, median view calculations, or category benchmark rankings.
+            Affiliate links never change how we calculate engagement rates, typical views, or leaderboard rankings.
           </p>
         </div>
 
-        <div className="pt-4 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-400">
+        <div className="pt-4 border-t border-white/[0.09] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-400">
           <div>
-            <strong className="text-zinc-200">Operator:</strong> Waysales LLC (South Carolina, USA) •{' '}
-            <a href="mailto:partners@viewinstaanon.com" className="text-rose-400 hover:underline">
+            <strong className="text-zinc-200">Operated by:</strong> Waysales LLC (South Carolina, USA) •{' '}
+            <a href="mailto:partners@viewinstaanon.com" className="text-rose-500 hover:underline">
               partners@viewinstaanon.com
             </a>
           </div>
-          <div className="flex gap-4">
-            <a href="/privacy" className="hover:text-zinc-100 transition">Privacy</a>
-            <a href="/terms" className="hover:text-zinc-100 transition">Terms</a>
-            <a href="/opt-out" className="hover:text-zinc-100 transition">Opt-Out</a>
+          <div className="flex gap-4 font-mono text-[11px] uppercase">
+            <a href="/privacy" className="hover:text-zinc-100 transition-colors">Privacy</a>
+            <a href="/terms" className="hover:text-zinc-100 transition-colors">Terms</a>
+            <a href="/opt-out" className="hover:text-zinc-100 transition-colors">Opt-Out</a>
           </div>
         </div>
       </section>
