@@ -110,14 +110,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
       }
 
       if (!res.ok) {
-        setError(data.error || 'Could not retrieve public data for this profile.');
+        setError(data.error || 'Could not pull public data for this account.');
         setLoading(false);
         return;
       }
 
       router.push(`/audit/${clean}`);
     } catch {
-      setError('Connection interrupted. Please try again.');
+      setError('Connection dropped. Please try again.');
       setLoading(false);
     }
   }
@@ -145,10 +145,10 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
       });
       const data = await res.json();
       if (!res.ok) {
-        setNotifyError(data.error || 'Could not save notification request.');
+        setNotifyError(data.error || 'Could not save your email.');
       } else {
         setNotifySentMessage(
-          data.message || `Queued @${rateLimitData.username}. We will email your report once complete.`
+          data.message || `Added @${rateLimitData.username} to the queue. We will email you when it is ready.`
         );
         setNotifyEmail('');
       }
@@ -161,27 +161,27 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
 
   return (
     <div className="w-full">
-      {/* Full-Bleed Hairline Hero Grid */}
+      {/* Split Hairline Hero */}
       <section className="w-full border-b border-white/[0.09]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Column: Editorial Headline & Search */}
+          {/* Left Column: Plain-English Pitch & Search */}
           <div className="lg:col-span-6 px-4 sm:px-6 lg:pr-12 py-12 sm:py-16 lg:py-20 lg:border-r border-white/[0.09] space-y-7">
             <div className="flex items-center gap-3">
               <span className="w-6 h-px bg-rose-600" />
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400">
-                Media Buying &amp; Creator Research
+                No Login Required
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-50 leading-[1.06]">
-              Check what a creator actually delivers before you sign the invoice.
+              See if an Instagram account is actually worth paying for.
             </h1>
 
             <p className="text-zinc-400 text-[15px] sm:text-base leading-relaxed max-w-lg">
-              Review historical brand deals, last-12 median Reel views, and bio checkout links—without connecting an Instagram account.
+              Type in any public handle to see their real average views, past brand deals, and where they send their followers. No account needed.
             </p>
 
-            {/* Sharp Search Form */}
+            {/* Search Bar */}
             <form
               onSubmit={handleAudit}
               className="flex flex-col sm:flex-row border border-white/[0.16] bg-[#111114]"
@@ -202,14 +202,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 disabled={loading}
                 className="bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold px-7 py-3.5 transition-colors text-xs uppercase tracking-[0.06em] shrink-0 cursor-pointer"
               >
-                {loading ? 'Indexing...' : 'Inspect'}
+                {loading ? 'Checking...' : 'Look Up'}
               </button>
             </form>
 
             {/* Sample Quick Links */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-zinc-500">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span>Samples:</span>
+                <span>Try one:</span>
                 {['hubermanlab', 'hormozi', 'cbum'].map((handle) => (
                   <button
                     key={handle}
@@ -242,23 +242,23 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                   <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h2 className="text-sm font-bold text-zinc-100">
-                      @{rateLimitData.username} is queued for live indexing
+                      @{rateLimitData.username} is in line to be checked
                     </h2>
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      Instagram temporarily throttled real-time collection for this handle. While the worker finishes pulling the feed, compare against current cross-niche baselines:
+                      Instagram slowed down live lookups for a bit. While we finish pulling this account, here are the current averages across our site:
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 border border-white/[0.09] bg-[#09090b]">
                   <div className="p-3 border-r border-white/[0.09]">
-                    <span className="font-mono text-[10px] uppercase text-zinc-500 block">Index Avg. ER</span>
+                    <span className="font-mono text-[10px] uppercase text-zinc-500 block">Avg. Engagement</span>
                     <span className="font-mono text-base font-bold text-emerald-400">
                       {rateLimitData.avg_engagement_rate}%
                     </span>
                   </div>
                   <div className="p-3">
-                    <span className="font-mono text-[10px] uppercase text-zinc-500 block">Index Ad Load</span>
+                    <span className="font-mono text-[10px] uppercase text-zinc-500 block">Avg. Ad Posts</span>
                     <span className="font-mono text-base font-bold text-zinc-100">
                       {rateLimitData.avg_ad_saturation_pct}%
                     </span>
@@ -273,7 +273,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 ) : (
                   <form onSubmit={handleQueueNotify} className="space-y-2">
                     <label className="text-[11px] font-medium text-zinc-300 block">
-                      Email me the completed @{rateLimitData.username} report:
+                      Email me the @{rateLimitData.username} report when it finishes:
                     </label>
                     <div className="flex flex-col sm:flex-row border border-white/[0.14] bg-[#09090b]">
                       <input
@@ -299,13 +299,12 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             )}
           </div>
 
-          {/* Right Column: Sharp Anchored Report Ledger */}
+          {/* Right Column: Live Snapshot Card */}
           <div className="lg:col-span-6 px-4 sm:px-6 lg:pl-12 py-10 lg:py-16 bg-[#0d0d10] flex flex-col justify-between">
             <div>
-              {/* Top Switcher Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/[0.09]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-500">
-                  Live Snapshot
+                  Example Report
                 </span>
                 <div className="flex border border-white/[0.1]">
                   {SAMPLE_PROFILES.map((s, idx) => (
@@ -325,7 +324,6 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              {/* Account Identity Row */}
               <div className="flex items-start justify-between gap-4 py-5 border-b border-white/[0.09]">
                 <div>
                   <div className="flex flex-wrap items-baseline gap-2.5">
@@ -347,10 +345,9 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </button>
               </div>
 
-              {/* Asymmetric Dominant Valuation + Secondary Ledger */}
               <div className="py-5 border-b border-white/[0.09]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-500 block mb-1">
-                  Estimated Single Post Value
+                  Rough Price Per Post
                 </span>
                 <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-zinc-50">
                   {activeSample.rateRange}
@@ -372,11 +369,10 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              {/* Razor-Sharp 12-Post Bar Chart */}
               <div className="py-5 border-b border-white/[0.09]">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-500 mb-3">
-                  <span>Last-12 Post Reach</span>
-                  <span>Ad Load: {activeSample.adLoad}</span>
+                  <span>Last 12 Posts</span>
+                  <span>Ad Posts: {activeSample.adLoad}</span>
                 </div>
                 <div className="h-14 flex items-end gap-1.5 border-b border-white/[0.2] pb-px">
                   {activeSample.bars.map((val, i) => (
@@ -391,13 +387,12 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              {/* Sub-Tab Selector */}
               <div className="flex border-b border-white/[0.09]">
                 {(
                   [
-                    { id: 'sponsors', label: 'Partners' },
-                    { id: 'outliers', label: 'Outlier Hook' },
-                    { id: 'funnel', label: 'Funnel Route' },
+                    { id: 'sponsors', label: 'Sponsors' },
+                    { id: 'outliers', label: 'Top Hook' },
+                    { id: 'funnel', label: 'Bio Link' },
                   ] as const
                 ).map((t) => (
                   <button
@@ -418,14 +413,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               <div className="pt-4 text-xs min-h-[56px]">
                 {previewTab === 'sponsors' && (
                   <p className="font-mono text-[11px] text-zinc-300">
-                    <span className="text-zinc-500 mr-2">Detected:</span>
+                    <span className="text-zinc-500 mr-2">Found:</span>
                     {activeSample.sponsors.join('  /  ')}
                   </p>
                 )}
                 {previewTab === 'outliers' && (
                   <div className="space-y-1">
                     <span className="font-mono text-[11px] text-emerald-400 font-bold">
-                      {activeSample.outlierMult} baseline engagement
+                      {activeSample.outlierMult} higher than usual
                     </span>
                     <p className="text-zinc-300">{activeSample.outlierHook}</p>
                   </div>
@@ -441,29 +436,29 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
         </div>
       </section>
 
-      {/* Methodology Strip */}
+      {/* Plain-English Summary Strip */}
       <div className="w-full border-b border-white/[0.09] bg-[#0c0c0e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400">
-          <span className="text-zinc-500">Methodology</span>
-          <span>12-Post Median Views</span>
-          <span>Caption Disclosure Scan</span>
-          <span>Bio Link &amp; DM Trigger Logs</span>
-          <span>No Account Login</span>
+          <span className="text-zinc-500">What You Get</span>
+          <span>Real median views</span>
+          <span>Past #ad &amp; promo codes</span>
+          <span>Bio links &amp; DM words</span>
+          <span>No Instagram login</span>
         </div>
       </div>
 
       {/* Main Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Recently Indexed Public Reports */}
+        {/* Recently Checked Accounts */}
         {featuredAudits.length > 0 && (
           <section className="pt-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/[0.09] mb-6">
               <div>
                 <h2 className="text-xl font-bold text-zinc-50">
-                  Recently Indexed Reports
+                  Recently Checked Accounts
                 </h2>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Public accounts pulled for sponsor history, engagement velocity, and bio routing.
+                  Public accounts pulled recently for ad history, views, and bio links.
                 </p>
               </div>
               <a
@@ -507,14 +502,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
           </section>
         )}
 
-        {/* Research Pillars */}
+        {/* Three Things Follower Counts Don't Tell You */}
         <section className="pt-20">
           <div className="max-w-2xl pb-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 block mb-2">
-              How the Data Works
+              Why It Matters
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-50">
-              Three checks that separate real media value from vanity follower counts.
+              Three things follower counts don&apos;t tell you.
             </h2>
           </div>
 
@@ -522,41 +517,41 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
               <SponsorshipDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
-                Paid Saturation &amp; Brand Conflicts
+                How often they post ads
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                We scan recent captions, #ad disclosures, and promo codes to see how much of a feed is paid inventory—and catch competitor deals before you book.
+                We read their recent captions for #ad tags and promo codes so you can see who they&apos;ve worked with and whether they&apos;re already promoting a competitor.
               </p>
             </div>
 
             <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
               <OutlierCurveDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
-                Median Reach &amp; Outlier Hooks
+                Their typical views (not just one viral post)
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                One viral Reel can inflate an average by 10x. We price posts off last-12 median views and pull the opening hooks driving 3x+ spikes above baseline.
+                One lucky Reel can make an account look way bigger than it is. We look at their middle-of-the-pack views across the last 12 posts and highlight the hooks that actually popped.
               </p>
             </div>
 
             <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
               <FunnelTopologyDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
-                Bio Checkout &amp; DM Trigger Mapping
+                Where they send their traffic
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                See whether traffic routes through Stan Store, Shopify, Kajabi, or comment-to-DM keyword automations—along with the exact words used to trigger them.
+                See if their bio links to a store, newsletter, or freebie—and find the exact &ldquo;comment WORD&rdquo; triggers they use to pull people into DMs.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Browser Utilities */}
+        {/* Free Tools */}
         <section className="pt-20">
           <div className="pb-4 border-b border-white/[0.09]">
-            <h2 className="text-lg font-bold text-zinc-100">Free Browser Utilities</h2>
+            <h2 className="text-lg font-bold text-zinc-100">Free Browser Tools</h2>
             <p className="text-xs text-zinc-400 mt-1">
-              Client-side tools for media buyers and creators. No login required.
+              Free tools you can use right in your browser. Nothing to sign up for.
             </p>
           </div>
 
@@ -565,22 +560,22 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               {
                 href: '/compare',
                 title: 'Side-by-Side Compare',
-                desc: 'Compare two accounts on engagement, ad load, and sponsor history.',
+                desc: 'Put two accounts next to each other to compare views, ad load, and past sponsors.',
               },
               {
                 href: '/tools/bio-grader',
-                title: 'Bio Conversion Grader',
-                desc: 'Score bio clarity and test sharper call-to-action lines.',
+                title: 'Bio Grader',
+                desc: 'Check if a bio clearly says what you do and test better call-to-action lines.',
               },
               {
                 href: '/tools/safe-zone',
-                title: 'Reels Safe-Zone Overlay',
-                desc: 'Check 9:16 Instagram UI crop boundaries before exporting creative.',
+                title: 'Reels Safe-Zone Tool',
+                desc: 'See where Instagram buttons cover your video before you hit export.',
               },
               {
                 href: '/tools/utm-stripper',
-                title: 'Tracking Link Cleaner',
-                desc: 'Strip ?igsh= and referral parameters from shared social URLs.',
+                title: 'Link Cleaner',
+                desc: 'Strip ?igsh= and extra tracking tags from copied Instagram and TikTok links.',
               },
             ].map((tool) => (
               <a
@@ -601,47 +596,47 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
         <section id="pricing" className="pt-24 pb-20 max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 block mb-2">
-              Plans &amp; Export Access
+              Pricing
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-50 mb-2">
-              Free public lookups. Paid exports when you need the full file.
+              Look up accounts for free. Pay only when you need exports.
             </h2>
             <p className="text-sm text-zinc-400">
-              Switch or cancel anytime from your Stripe billing portal.
+              Cancel or switch plans anytime in Stripe.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 border border-white/[0.12]">
-            {/* Solo Marketer */}
+            {/* Solo Plan */}
             <div className="p-8 bg-[#111114] border-b md:border-b-0 md:border-r border-white/[0.12] flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-400">
-                  Solo Marketer
+                  Solo Plan
                 </span>
                 <div className="mt-2 flex items-baseline gap-1">
                   <span className="font-mono text-4xl font-bold text-zinc-50">$19</span>
                   <span className="text-zinc-500 text-sm">/month</span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-2 mb-6">
-                  For independent creators, media buyers, and growth operators.
+                  For solo creators, freelancers, and small brands.
                 </p>
 
                 <ul className="space-y-3 text-sm text-zinc-300 mb-8">
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Unlimited public @handle lookups</span>
+                    <span>Unlimited public account lookups</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Complete sponsorship &amp; conflict log</span>
+                    <span>Full list of past sponsors &amp; promo codes</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>All outlier hook breakdowns &amp; remixes</span>
+                    <span>All top-performing hook breakdowns</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Raw CSV post and engagement exports</span>
+                    <span>Download raw CSV spreadsheets</span>
                   </li>
                 </ul>
               </div>
@@ -652,7 +647,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 rel="noopener noreferrer"
                 className="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-bold text-center text-xs uppercase tracking-[0.06em] border border-white/[0.16] transition-colors"
               >
-                Start Solo Pass
+                Start Solo Plan
               </a>
             </div>
 
@@ -661,10 +656,10 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs uppercase tracking-[0.08em] text-rose-500">
-                    Agency &amp; Brand Team
+                    Agency Plan
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-300 border border-white/[0.18] px-2 py-0.5">
-                    Recommended
+                    For Teams
                   </span>
                 </div>
                 <div className="mt-2 flex items-baseline gap-1">
@@ -672,25 +667,25 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                   <span className="text-zinc-500 text-sm">/month</span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-2 mb-6">
-                  Built for talent teams and agencies pitching brand deals.
+                  For agencies sending reports directly to clients.
                 </p>
 
                 <ul className="space-y-3 text-sm text-zinc-300 mb-8">
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-rose-500 shrink-0" />
-                    <span>Everything included in Solo Marketer</span>
+                    <span>Everything in the Solo Plan</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-rose-500 shrink-0" />
-                    <span>White-label client audit PDF generator</span>
+                    <span>Add your agency name to PDF exports</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-rose-500 shrink-0" />
-                    <span>On-demand live profile data refresh</span>
+                    <span>Refresh account data on demand</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-rose-500 shrink-0" />
-                    <span>Priority indexing queue</span>
+                    <span>Skip to the front of the lookup queue</span>
                   </li>
                 </ul>
               </div>
