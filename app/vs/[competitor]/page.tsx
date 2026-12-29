@@ -2,9 +2,12 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AFFILIATE_LINKS } from '@/lib/affiliates';
+import JsonLd from '@/components/JsonLd';
+import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
 
 const COMPETITORS: Record<string, {
   name: string;
+  partnerKey: string;
   price: string;
   tagline: string;
   painPoint: string;
@@ -30,6 +33,7 @@ const COMPETITORS: Record<string, {
     partnerTitle: 'Running $25K+ Campaigns Across TikTok, YouTube & Instagram?',
     partnerDesc: 'Use ViewInstaAnon for fast Instagram checks, or check out HypeAuditor directly if you need full enterprise CRM outreach and cross-platform fraud scoring.',
     partnerCta: 'Explore HypeAuditor',
+    partnerKey: 'hypeauditor',
     partnerUrl: AFFILIATE_LINKS.hypeauditor,
   },
   modash: {
@@ -47,6 +51,7 @@ const COMPETITORS: Record<string, {
     partnerTitle: 'Pair Account Checks With Easy Scheduling & Client Reports',
     partnerDesc: 'After checking creators on ViewInstaAnon, manage your Instagram, TikTok, and LinkedIn posts plus automated client reports in Metricool for free.',
     partnerCta: 'Try Metricool Free',
+    partnerKey: 'metricool',
     partnerUrl: AFFILIATE_LINKS.metricool,
   },
   'sprout-social': {
@@ -64,6 +69,7 @@ const COMPETITORS: Record<string, {
     partnerTitle: 'Skip $249/Seat Fees — Schedule & Report for Free',
     partnerDesc: 'Use ViewInstaAnon for public research alongside Metricool for free social scheduling, inbox management, and client reports.',
     partnerCta: 'Start Free With Metricool',
+    partnerKey: 'metricool',
     partnerUrl: AFFILIATE_LINKS.metricool,
   },
   'social-blade': {
@@ -81,6 +87,7 @@ const COMPETITORS: Record<string, {
     partnerTitle: 'Turn Long Videos Into Short Reels Faster',
     partnerDesc: 'Clip podcasts, interviews, and product demos into vertical Instagram Reels automatically with hook scoring.',
     partnerCta: 'Try OpusClip Free',
+    partnerKey: 'opusclip',
     partnerUrl: AFFILIATE_LINKS.opusclip,
   },
 };
@@ -94,6 +101,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${data.name} Alternative (2026) — ${data.tagline}`,
     description: data.painPoint,
+    openGraph: {
+      title: `${data.name} Alternative (2026) — ${data.tagline}`,
+      description: data.painPoint,
+      url: `https://viewinstaanon.com/vs/${params.competitor.toLowerCase()}`,
+      siteName: 'ViewInstaAnon',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${data.name} Alternative (2026) — ${data.tagline}`,
+      description: data.painPoint,
+    },
     alternates: { canonical: `https://viewinstaanon.com/vs/${params.competitor.toLowerCase()}` },
   };
 }
@@ -101,9 +120,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function CompetitorVsPage({ params }: Props) {
   const data = COMPETITORS[params.competitor.toLowerCase()];
   if (!data) notFound();
+  const faq = [
+    {
+      question: `Is ViewInstaAnon a free alternative to ${data.name}?`,
+      answer: 'Yes. ViewInstaAnon offers free public account lookups and a side-by-side comparison tool. Paid plans offer additional features.',
+    },
+    {
+      question: 'Do I need to connect my Instagram account to use ViewInstaAnon?',
+      answer: 'No. You can research public Instagram accounts without connecting your own Instagram account.',
+    },
+  ];
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <JsonLd data={faqSchema} />
       <div className="max-w-3xl mb-12">
         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block mb-2">
           Comparison • ViewInstaAnon vs. {data.name}
@@ -150,6 +189,18 @@ export default function CompetitorVsPage({ params }: Props) {
         </div>
       </div>
 
+      <section className="bg-[#0d0d10] border border-white/[0.12] p-6 mb-10">
+        <h2 className="text-lg font-bold text-zinc-100 mb-5">Frequently Asked Questions</h2>
+        <div className="space-y-5">
+          {faq.map(({ question, answer }) => (
+            <div key={question}>
+              <h3 className="text-sm font-bold text-zinc-100 mb-1">{question}</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">{answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Suggested Tool Callout */}
       <div className="surface-card border-sky-500/30 p-6 mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -159,15 +210,15 @@ export default function CompetitorVsPage({ params }: Props) {
           <h3 className="text-base font-bold text-zinc-100">{data.partnerTitle}</h3>
           <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">{data.partnerDesc}</p>
         </div>
-        <a
+        <TrackedAffiliateLink
+          partner={data.partnerKey}
           href={data.partnerUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
+          placement="vs_competitor_page"
           className="px-4 py-2.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors shrink-0"
         >
           {data.partnerCta}
           <ArrowUpRight className="w-4 h-4" />
-        </a>
+        </TrackedAffiliateLink>
       </div>
 
       {/* Direct Action Box */}

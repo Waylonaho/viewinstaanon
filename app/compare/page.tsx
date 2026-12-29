@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Scale } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
 
 interface AuditSummary {
   username: string;
@@ -81,6 +82,24 @@ export default function CompareCreatorsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: 'ViewInstaAnon Instagram Comparison Tool',
+          url: 'https://viewinstaanon.com/compare',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          description:
+            'Free side-by-side comparison of two public Instagram accounts: followers, engagement rate, median Reel views, estimated sponsor rates, and ad post share. No Instagram login needed.',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          isAccessibleForFree: true,
+        }}
+      />
       <div className="max-w-2xl mb-10">
         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block mb-2">
           Side-by-Side Check

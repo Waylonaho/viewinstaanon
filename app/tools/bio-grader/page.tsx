@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Copy, Check, ArrowUpRight, Layers, Mail, Store } from 'lucide-react';
 import { AFFILIATE_LINKS } from '@/lib/affiliates';
 import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
+import ContextualToolCallout from '@/components/ContextualToolCallout';
 
 export default function BioGraderPage() {
   const [bio, setBio] = useState('');
@@ -120,6 +121,20 @@ export default function BioGraderPage() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {result && !result.error && (
+        <div className="mb-10">
+          <ContextualToolCallout
+            label="Next Step"
+            headline="Give that new bio a link worth clicking"
+            body="Give visitors a place to explore your links, products, or media kit. You can build a link-in-bio page with Beacons."
+            partner="beacons"
+            href={AFFILIATE_LINKS.beacons}
+            placement="bio_grader_result_callout"
+            ctaText="Explore Beacons"
+          />
         </div>
       )}
 
