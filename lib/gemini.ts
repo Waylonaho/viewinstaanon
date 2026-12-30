@@ -45,11 +45,14 @@ function readStatus(err: unknown): number | undefined {
   return typeof status === 'number' ? status : undefined;
 }
 
-function isCapacityError(err: unknown): boolean {
+function isRetryableError(err: unknown): boolean {
   const status = readStatus(err);
-  if (status === 429 || status === 503) return true;
+  if (status === 429 || status === 503 || status === 502 || status === 504) return true;
+  const code = (err as { code?: unknown } | null)?.code;
   const message = err instanceof Error ? err.message : String(err ?? '');
-  return /429|503|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|rate limit|quota/i.test(message);
+  return /429|502|503|504|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|rate limit|quota|timeout|timed out|fetch failed|network|socket|ECONN|ETIMEDOUT/i.test(
+    `${String(code ?? '')} ${message}`
+  );
 }
 
 export type GeminiJsonResult<T> =
@@ -67,7 +70,7 @@ export async function generateGeminiJson<T = any>(options: {
     return { ok: false as const, reason: 'no_keys', message: GEMINI_CAPACITY_MESSAGE };
   }
 
-  let sawCapacityError = false;
+  let sawRetryableError = false;
 
   for (const apiKey of keys) {
     try {
@@ -87,11 +90,11 @@ export async function generateGeminiJson<T = any>(options: {
       return { ok: true as const, data: JSON.parse(text) as T, model: modelName };
     } catch (err) {
       const status = readStatus(err);
-      if (isCapacityError(err)) {
-        sawCapacityError = true;
-        // Try the next key. Log status only — never the key or raw payload.
+      if (isRetryableError(err)) {
+        sawRetryableError = true;
+        // Try the next key. Log only stable metadata — never the key or raw payload.
         console.warn(
-          `Gemini ${modelName} returned ${status ?? 'capacity'}; failing over to backup key.`
+          `Gemini ${modelName} transient failure (${status ?? 'network'}); failing over to backup key.`
         );
         continue;
       }
@@ -108,7 +111,9 @@ export async function generateGeminiJson<T = any>(options: {
 
   return {
     ok: false as const,
-    reason: sawCapacityError ? 'capacity' : 'error',
-    message: GEMINI_CAPACITY_MESSAGE,
+    reason: sawRetryableError ? 'capacity' : 'error',
+    message: sawRetryableError
+      ? GEMINI_CAPACITY_MESSAGE
+      : 'AI analysis could not finish right now. Please try again in a few minutes.',
   };
 }

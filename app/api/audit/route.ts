@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { SchemaType } from '@google/generative-ai';
 import { generateGeminiJson, GEMINI_CAPACITY_MESSAGE } from '@/lib/gemini';
 import { supabaseAdmin } from '@/lib/supabase';
+import { hasUsableAiAnalysis } from '@/lib/audit-state';
 
 function computeValuationMetrics(params: {
   posts: any[];
@@ -66,15 +67,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Please enter a valid public Instagram handle.' }, { status: 400 });
     }
 
-    // 1. Check Supabase Cache first (saves API & AI costs if searched within 7 days)
-    if (!forceRefresh) {
-      const { data: cached } = await supabaseAdmin
+    // Read the existing row even for a forced refresh. A transient AI failure
+    // must never replace an already enriched report with empty AI fields.
+    const { data: cached } = await supabaseAdmin
         .from('audits')
         .select('*')
         .eq('username', rawUsername)
         .single();
 
-      if (cached && cached.updated_at) {
+    // Only complete AI rows are cache hits. Core-only rows remain retryable.
+    if (!forceRefresh && cached && hasUsableAiAnalysis(cached) && cached.updated_at) {
         const ageHours = (Date.now() - new Date(cached.updated_at).getTime()) / (1000 * 60 * 60);
         if (ageHours < 168) {
           const valuation = computeValuationMetrics({
@@ -85,7 +87,6 @@ export async function POST(req: NextRequest) {
           });
           return NextResponse.json({ source: 'cache', audit: { ...cached, ...valuation } });
         }
-      }
     }
 
     // 2. Fetch Public Profile + Recent Posts via ScrapeCreators (with 7d cache fallback)
@@ -207,39 +208,54 @@ Instructions:
     const ai = await generateGeminiJson<any>({ prompt, generationConfig });
 
     if (!ai.ok) {
-      // AI is at capacity or unreachable. Still save the core public
-      // metrics so the report page works; the AI sections stay empty
-      // until a later refresh fills them in.
-      const fallbackRecord = {
+      // Keep valid AI data intact. For a new account, persist only public core
+      // metrics; null AI fields make the row retryable without inventing values.
+      const coreRecord = {
         username: rawUsername,
         display_name: displayName,
-        niche: 'Creator & Brand',
+        niche: null,
         bio,
         bio_url: bioUrl,
         followers_count: followersCount,
         following_count: followingCount,
         posts_count: postsCount,
         engagement_rate: engagementRate,
-        ad_saturation_pct: 0,
-        detected_sponsors: [],
-        outlier_posts: [],
-        funnel_stack: {},
+        ad_saturation_pct: null,
+        detected_sponsors: null,
+        outlier_posts: null,
+        funnel_stack: null,
         raw_posts: normalizedPosts,
         updated_at: new Date().toISOString(),
       };
-      await supabaseAdmin.from('audits').upsert(fallbackRecord, { onConflict: 'username' });
+      if (!cached || !hasUsableAiAnalysis(cached)) {
+        await supabaseAdmin.from('audits').upsert(coreRecord, { onConflict: 'username' });
+      }
+      const fallbackAudit = cached && hasUsableAiAnalysis(cached)
+        ? {
+            ...cached,
+            display_name: displayName,
+            bio,
+            bio_url: bioUrl,
+            followers_count: followersCount,
+            following_count: followingCount,
+            posts_count: postsCount,
+            engagement_rate: engagementRate,
+            raw_posts: normalizedPosts,
+            updated_at: new Date().toISOString(),
+          }
+        : coreRecord;
       const fallbackValuation = computeValuationMetrics({
         posts: normalizedPosts,
         followersCount,
         engagementRate,
-        niche: fallbackRecord.niche,
+        niche: cached?.niche || '',
       });
       return NextResponse.json(
         {
           source: 'live-metrics-only',
           ai_unavailable: true,
           ai_message: GEMINI_CAPACITY_MESSAGE,
-          audit: { ...fallbackRecord, ...fallbackValuation },
+          audit: { ...fallbackAudit, ...fallbackValuation, ai_unavailable: true },
         },
         { status: 200 }
       );
@@ -291,8 +307,8 @@ Instructions:
     });
 
     return NextResponse.json({ source: 'live', audit: { ...auditRecord, ...valuation } });
-  } catch (err: any) {
-    console.error('Audit Error:', err);
+  } catch {
+    console.error('Audit request failed before completion.');
     return NextResponse.json({ error: 'Analysis failed. Please try again in a moment.' }, { status: 500 });
   }
 }

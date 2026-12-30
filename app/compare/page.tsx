@@ -16,6 +16,7 @@ interface AuditSummary {
   ad_saturation_pct?: number;
   detected_sponsors?: { brand_or_code: string }[];
   funnel_stack?: { bio_platform?: string; uses_dm_automation?: boolean };
+  ai_unavailable?: boolean;
 }
 
 export default function CompareCreatorsPage() {
@@ -183,6 +184,12 @@ export default function CompareCreatorsPage() {
         </div>
       )}
 
+      {(profileA?.ai_unavailable || profileB?.ai_unavailable) && (
+        <div className="p-4 bg-amber-950/30 border border-amber-500/40 text-amber-200 text-xs sm:text-sm mb-8">
+          Core public metrics are shown, but one or both AI analyses are unavailable. AI-derived fields will be filled on a later retry.
+        </div>
+      )}
+
       {/* Side-by-Side Comparison Table */}
       {profileA && profileB && (
         <div className="surface-card overflow-hidden">
@@ -241,50 +248,48 @@ export default function CompareCreatorsPage() {
                   <td className="p-4 border-l border-white/[0.12] font-mono text-zinc-100">
                     {Number(profileA.median_views_last_12 || 0) > 0
                       ? Number(profileA.median_views_last_12).toLocaleString()
-                      : 'Photos only'}
+                      : profileA.ai_unavailable ? 'Unavailable' : 'Photos only'}
                   </td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-zinc-100">
                     {Number(profileB.median_views_last_12 || 0) > 0
                       ? Number(profileB.median_views_last_12).toLocaleString()
-                      : 'Photos only'}
+                      : profileB.ai_unavailable ? 'Unavailable' : 'Photos only'}
                   </td>
                 </tr>
                 <tr>
                   <td className="p-4 text-zinc-400">Rough Price Per Post</td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-emerald-300">
-                    ${Number(profileA.est_sponsor_rate_low || 0).toLocaleString()}–$
-                    {Number(profileA.est_sponsor_rate_high || 0).toLocaleString()}
+                    {profileA.ai_unavailable ? 'Unavailable' : `$${Number(profileA.est_sponsor_rate_low || 0).toLocaleString()}–$${Number(profileA.est_sponsor_rate_high || 0).toLocaleString()}`}
                   </td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-emerald-300">
-                    ${Number(profileB.est_sponsor_rate_low || 0).toLocaleString()}–$
-                    {Number(profileB.est_sponsor_rate_high || 0).toLocaleString()}
+                    {profileB.ai_unavailable ? 'Unavailable' : `$${Number(profileB.est_sponsor_rate_low || 0).toLocaleString()}–$${Number(profileB.est_sponsor_rate_high || 0).toLocaleString()}`}
                   </td>
                 </tr>
                 <tr>
                   <td className="p-4 text-zinc-400">Ad Posts Share</td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-amber-400">
-                    {profileA.ad_saturation_pct ?? 0}%
+                    {profileA.ai_unavailable ? 'Unavailable' : `${profileA.ad_saturation_pct}%`}
                   </td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-amber-400">
-                    {profileB.ad_saturation_pct ?? 0}%
+                    {profileB.ai_unavailable ? 'Unavailable' : `${profileB.ad_saturation_pct}%`}
                   </td>
                 </tr>
                 <tr>
                   <td className="p-4 text-zinc-400">Bio Link Type</td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-xs text-sky-400">
-                    {profileA.funnel_stack?.bio_platform || 'Direct URL'}
+                    {profileA.funnel_stack?.bio_platform || 'Unavailable'}
                   </td>
                   <td className="p-4 border-l border-white/[0.12] font-mono text-xs text-sky-400">
-                    {profileB.funnel_stack?.bio_platform || 'Direct URL'}
+                    {profileB.funnel_stack?.bio_platform || 'Unavailable'}
                   </td>
                 </tr>
                 <tr>
                   <td className="p-4 text-zinc-400">Auto-DM Comment Triggers</td>
                   <td className="p-4 border-l border-white/[0.12] text-xs text-zinc-200">
-                    {profileA.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
+                    {profileA.ai_unavailable ? 'Unavailable' : profileA.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
                   </td>
                   <td className="p-4 border-l border-white/[0.12] text-xs text-zinc-200">
-                    {profileB.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
+                    {profileB.ai_unavailable ? 'Unavailable' : profileB.funnel_stack?.uses_dm_automation ? 'Yes' : 'None spotted'}
                   </td>
                 </tr>
                 <tr className="bg-[#09090b]">

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase';
 import { ArrowUpRight } from 'lucide-react';
 import { getDynamicAffiliateRecommendation } from '@/lib/affiliates';
+import JsonLd from '@/components/JsonLd';
+import { buildNicheLeaderboardSchema } from '@/lib/schema';
 
 const NICHE_MAP: Record<string, { title: string; dbName: string; summary: string }> = {
   'd2c-fitness-supplements': {
@@ -63,10 +65,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const niche = NICHE_MAP[params.slug.toLowerCase()];
   if (!niche) return { title: 'Instagram Category Benchmarks' };
 
+  const slug = params.slug.toLowerCase();
+  const canonical = `https://viewinstaanon.com/niche/${slug}`;
+  const title = `${niche.title} Instagram Benchmarks & Top Accounts (2026)`;
   return {
-    title: `${niche.title} Instagram Benchmarks & Top Accounts (2026)`,
+    title,
     description: niche.summary,
-    alternates: { canonical: `https://viewinstaanon.com/niche/${params.slug.toLowerCase()}` },
+    alternates: { canonical },
+    openGraph: { type: 'website', url: canonical, title, description: niche.summary, siteName: 'ViewInstaAnon' },
+    twitter: { card: 'summary_large_image', title, description: niche.summary },
   };
 }
 
@@ -105,8 +112,11 @@ export default async function NicheLeaderboardPage({ params }: Props) {
     engagement_rate: avgER === null ? undefined : Number(avgER),
     ad_saturation_pct: avgAdPct ?? undefined,
   });
+  const nicheSchema = buildNicheLeaderboardSchema(slug, niche.title, enriched.map((account) => account.username));
 
   return (
+    <>
+    <JsonLd data={nicheSchema} />
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-500 mb-6">
         <a href="/" className="hover:text-zinc-200 transition-colors">Home</a>
@@ -277,5 +287,6 @@ export default async function NicheLeaderboardPage({ params }: Props) {
         </div>
       </div>
     </div>
+    </>
   );
 }

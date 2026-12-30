@@ -1,5 +1,4 @@
 import { ImageResponse } from 'next/og';
-import { supabaseAdmin } from '@/lib/supabase';
 
 export const runtime = 'edge';
 export const alt = 'ViewInstaAnon Creator Diagnostic Report';
@@ -19,11 +18,26 @@ export default async function OgImage({
   let niche = 'Instagram Analytics Report';
 
   try {
-    const { data } = await supabaseAdmin
-      .from('audits')
-      .select('followers_count, engagement_rate, niche, raw_posts')
-      .eq('username', handle)
-      .maybeSingle();
+    // Keep this Edge-compatible: importing the server Supabase client can
+    // make ImageResponse fail before it can emit any bytes.
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !serviceKey) throw new Error('Supabase is not configured');
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/audits?select=followers_count,engagement_rate,niche,raw_posts&username=eq.${encodeURIComponent(handle)}&limit=1`,
+      {
+        headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+        cache: 'no-store',
+      },
+    );
+    if (!response.ok) throw new Error(`Audit lookup failed: ${response.status}`);
+    const rows = (await response.json()) as Array<{
+      followers_count?: number | null;
+      engagement_rate?: number | null;
+      niche?: string | null;
+      raw_posts?: unknown;
+    }>;
+    const data = rows[0];
 
     if (data) {
       if (data.followers_count) {
@@ -77,10 +91,10 @@ export default async function OgImage({
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ fontSize: 68, fontWeight: 800, letterSpacing: '-0.03em' }}>
-            @{handle}
+            {`@${handle}`}
           </div>
           <div style={{ fontSize: 26, color: '#a1a1aa' }}>
-            Engagement Rate, Last-12 Median Views, Sponsorship Load &amp; Funnel Stack
+            Engagement Rate, Last-12 Median Views, Sponsorship Load and Funnel Stack
           </div>
         </div>
 

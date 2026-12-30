@@ -9,7 +9,23 @@ export async function pingIndexNow(urls: string[]): Promise<boolean> {
   const key = process.env.INDEXNOW_KEY;
   if (!key) return false;
 
-  const urlList = Array.from(new Set(urls.map((u) => u.trim()).filter(Boolean))).slice(0, 100);
+  const urlList = Array.from(
+    new Set(
+      urls
+        .map((value) => {
+          try {
+            const url = new URL(value.trim());
+            if (!['http:', 'https:'].includes(url.protocol)) return null;
+            if (url.hostname === `www.${INDEXNOW_HOST}`) url.hostname = INDEXNOW_HOST;
+            if (url.hostname !== INDEXNOW_HOST) return null;
+            return url.toString();
+          } catch {
+            return null;
+          }
+        })
+        .filter((value): value is string => Boolean(value)),
+    ),
+  ).slice(0, 100);
   if (urlList.length === 0) return false;
 
   try {

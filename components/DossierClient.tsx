@@ -16,6 +16,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { getDynamicAffiliateRecommendation } from '@/lib/affiliates';
+import { hasUsableAiAnalysis } from '@/lib/audit-state';
 
 const STRIPE_PORTAL_URL = 'https://billing.stripe.com/p/login/28E14n6FFd3fgpK8K52VG00';
 
@@ -33,12 +34,9 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const [copiedRemixKey, setCopiedRemixKey] = useState<string | null>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('pro') === 'unlocked') {
-      localStorage.setItem('via_pro_pass', 'true');
-      setIsPro(true);
-      window.history.replaceState({}, '', `/audit/${audit.username}`);
-    } else if (localStorage.getItem('via_pro_pass') === 'true') {
+    // Pro state is only granted after the server verifies an active Stripe
+    // subscription (/restore-pro). A URL parameter is never proof of payment.
+    if (localStorage.getItem('via_pro_pass') === 'true') {
       setIsPro(true);
     }
   }, [audit.username]);
@@ -47,6 +45,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
   const outliers = Array.isArray(audit.outlier_posts) ? audit.outlier_posts : [];
   const posts = Array.isArray(audit.raw_posts) ? audit.raw_posts : [];
   const funnel = audit.funnel_stack || {};
+  const aiUnavailable = Boolean(audit.ai_unavailable || !hasUsableAiAnalysis(audit));
   const dynamicPartner = getDynamicAffiliateRecommendation(audit);
 
   const valuation = useMemo(() => {
@@ -231,7 +230,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       )}
 
-      {audit.ai_unavailable && (
+      {aiUnavailable && (
         <div className="p-4 bg-amber-950/30 border border-amber-500/40 text-amber-200 text-xs sm:text-sm mb-6 flex items-start gap-2.5 print:hidden">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
@@ -370,7 +369,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           <div>
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Bio Link Type</span>
             <span className="font-mono text-xs sm:text-sm font-bold text-sky-400 truncate block mt-1">
-              {funnel.bio_platform || 'Direct URL'}
+              {funnel.bio_platform || 'Unavailable'}
             </span>
           </div>
         </div>
@@ -632,13 +631,18 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 bg-[#09090b] border border-white/[0.12]">
               <span className="font-mono text-[10px] uppercase text-zinc-500 block mb-1">Where the bio link goes</span>
-              <span className="text-lg font-bold text-zinc-100">{funnel.bio_platform || 'Direct Website'}</span>
-              <p className="text-xs text-zinc-400 mt-2">Main offer: {funnel.primary_offer || 'Website / Store'}</p>
+              <span className="text-lg font-bold text-zinc-100">{funnel.bio_platform || 'Unavailable until AI analysis completes'}</span>
+              <p className="text-xs text-zinc-400 mt-2">Main offer: {funnel.primary_offer || 'Unavailable'}</p>
             </div>
 
             <div className="p-5 bg-[#09090b] border border-white/[0.12]">
               <span className="font-mono text-[10px] uppercase text-zinc-500 block mb-1">Auto-DM comment triggers</span>
-              {funnel.uses_dm_automation ? (
+              {aiUnavailable && !('uses_dm_automation' in funnel) ? (
+                <div className="flex items-center gap-2 text-zinc-400 font-bold text-sm mt-1.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-400" />
+                  <span>Unavailable until AI analysis completes</span>
+                </div>
+              ) : funnel.uses_dm_automation ? (
                 <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm mt-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Yes — they ask people to comment a word</span>
