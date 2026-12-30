@@ -4,7 +4,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const partner = String(body.partner || 'unknown').toLowerCase().slice(0, 64);
+    const partner = String(body.partner || '').trim().toLowerCase().slice(0, 64);
+    if (!partner || partner === 'unknown') {
+      return NextResponse.json({ ok: false, error: 'Missing partner.' }, { status: 400 });
+    }
     const sourcePath = String(body.source_path || '/').slice(0, 255);
     const placement = String(body.placement || 'card').slice(0, 64);
     const username = body.username ? String(body.username).toLowerCase().slice(0, 64) : null;
@@ -19,7 +22,8 @@ export async function POST(req: Request) {
     ]);
 
     if (error) {
-      return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+      console.error('affiliate_clicks insert failed:', error.message);
+      return NextResponse.json({ ok: false, error: 'Tracking unavailable.' }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true });

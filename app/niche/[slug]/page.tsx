@@ -75,14 +75,20 @@ export default async function NicheLeaderboardPage({ params }: Props) {
   const niche = NICHE_MAP[slug];
   if (!niche) notFound();
 
-  const { data: accounts, error } = await supabaseAdmin
-    .from('audits')
-    .select('username, display_name, followers_count, engagement_rate, ad_saturation_pct, funnel_stack')
-    .eq('niche', niche.dbName)
-    .order('followers_count', { ascending: false })
-    .limit(60);
-
-  if (error) throw error;
+  let accounts: Array<{ username: string; display_name: string | null; followers_count: number | null; engagement_rate: number | null; ad_saturation_pct: number | null; funnel_stack: any }> | null = null;
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('audits')
+      .select('username, display_name, followers_count, engagement_rate, ad_saturation_pct, funnel_stack')
+      .eq('niche', niche.dbName)
+      .order('followers_count', { ascending: false })
+      .limit(60);
+    if (error) throw error;
+    accounts = data;
+  } catch (err) {
+    console.error(`Niche leaderboard query failed for ${slug}:`, err);
+    accounts = null;
+  }
   const list = accounts || [];
   const enriched = list.filter((a) => Number(a.followers_count || 0) > 0);
   const avgER =

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
 import { supabaseAdmin } from '@/lib/supabase';
@@ -6,11 +7,19 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
 const BATCH_SIZE = 3; // Safe per-run limit to avoid timeouts & rate limits
 const STALE_AFTER_DAYS = 7;
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+function isAuthorized(req: NextRequest): boolean {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return false;
+  const sent = Buffer.from(req.headers.get('authorization') ?? '');
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return sent.length === expected.length && timingSafeEqual(sent, expected);
+}
 
 export async function GET(req: NextRequest) {
-  // Optional cron secret protection (matches Vercel Cron headers)
-  const authHeader = req.headers.get('authorization');
-  if (process.env.CRON_SECRET && authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

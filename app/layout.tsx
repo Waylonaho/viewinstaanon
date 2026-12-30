@@ -2,15 +2,33 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import BrandMark from "@/components/BrandMark";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { buildSoftwareAppSchema } from "@/lib/schema";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://viewinstaanon.com"),
   title: {
     default: "ViewInstaAnon — Public Instagram Media Research",
     template: "%s | ViewInstaAnon",
   },
   description:
     "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+  alternates: { canonical: "https://viewinstaanon.com/" },
+  openGraph: {
+    title: "ViewInstaAnon — Public Instagram Media Research",
+    description:
+      "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+    url: "https://viewinstaanon.com/",
+    siteName: "ViewInstaAnon",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ViewInstaAnon — Public Instagram Media Research",
+    description:
+      "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+  },
 };
 
 export default function RootLayout({
@@ -21,6 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col selection:bg-rose-600/30 selection:text-white">
+        <JsonLd data={buildSoftwareAppSchema()} />
         <Script id="impact-tracking-script" strategy="beforeInteractive">
           {`(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A6078345-dc7d-4e4c-b3f1-39ea87b83d491.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');`}
         </Script>
