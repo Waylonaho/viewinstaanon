@@ -21,10 +21,11 @@ const COMPETITORS: Record<string, {
     name: 'HypeAuditor',
     price: '$299+/mo',
     tagline: 'No-Login HypeAuditor Alternative for Brands & Small Teams',
-    painPoint: 'HypeAuditor locks basic creator checks behind yearly contracts and sales calls. ViewInstaAnon shows ad frequency, past sponsors, and top Reel hooks free to start—and $19/mo for unlimited exports.',
+    painPoint: 'HypeAuditor locks basic creator checks behind yearly contracts and sales calls. ViewInstaAnon runs a deep AI check on every public account — view consistency, ad load, caption hooks, and bio-link setup — free to start, and $19/mo for unlimited exports.',
     rows: [
       { feature: 'Starting Price', us: 'Free ($19/mo Unlimited)', them: '$299+/month (Annual Contract)' },
       { feature: 'Login or Sales Call Needed', us: 'No Login, Instant Lookups', them: 'Mandatory Sales Demo' },
+      { feature: 'Deep AI Post Analysis', us: 'Reads Last 12 Posts: Hooks, Consistency & Ad Load', them: 'Raw Audience Scores' },
       { feature: 'Ad Posts & Promo Code Log', us: 'Included on Every Report', them: 'Enterprise Tier Only' },
       { feature: 'Top Reel Hook Breakdowns', us: 'Included', them: 'Not Available' },
       { feature: 'Bio Link & DM Trigger Check', us: 'Included', them: 'Not Available' },
@@ -40,10 +41,11 @@ const COMPETITORS: Record<string, {
     name: 'Modash',
     price: '$199+/mo',
     tagline: 'Simple Modash Alternative for Fast Creator Checks',
-    painPoint: 'Modash is built for huge agency rosters, which means smaller brands end up paying $2,400+/year for features they rarely open. Compare two accounts side by side and spot competitor deals in seconds.',
+    painPoint: 'Modash is built for huge agency rosters, so smaller brands pay $2,400+/year for features they rarely open. ViewInstaAnon runs a deep AI check on any public account — view consistency, sponsor load, and hook patterns — then compares two accounts side by side in seconds.',
     rows: [
       { feature: 'Monthly Cost', us: 'Free / $19 Solo / $49 Agency', them: '$199–$299/month' },
       { feature: 'Public Profile Lookup', us: 'No Login or Seat Limits', them: 'Account & Seat Limits' },
+      { feature: 'Deep AI Post Analysis', us: 'Reads Last 12 Posts: Hooks, Consistency & Ad Load', them: 'Search & Roster Filters' },
       { feature: 'Past Sponsor Conflict Check', us: 'Automatic Scan', them: 'Manual Scrolling' },
       { feature: 'Side-by-Side Comparison', us: 'Free Tool', them: 'Paid Seat Required' },
       { feature: 'Auto-DM Keyword Detection', us: 'Automatic', them: 'Not Available' },
@@ -58,10 +60,11 @@ const COMPETITORS: Record<string, {
     name: 'Sprout Social',
     price: '$249/seat/mo',
     tagline: 'Instagram Research Without Sprout Social Seat Fees',
-    painPoint: 'Sprout Social makes you connect your own Meta business account and charges per person on your team. ViewInstaAnon lets you check competitor Reel hooks and bio links without logging into Instagram at all.',
+    painPoint: 'Sprout Social makes you connect your own Meta business account and charges per person on your team. ViewInstaAnon needs no login at all — its AI reads a competitor\u2019s last 12 posts for view consistency, ad load, and the hooks behind their best Reels.',
     rows: [
       { feature: 'Instagram / Meta Login Needed', us: 'None (Public Data Only)', them: 'Mandatory Meta Connection' },
       { feature: 'Pricing', us: '$19/mo Flat (No Seat Fees)', them: '$249 per user / month' },
+      { feature: 'Deep AI Post Analysis', us: 'Reads Last 12 Posts: Hooks, Consistency & Ad Load', them: 'Your Own Account Charts Only' },
       { feature: 'Standout Reel Hook Breakdowns', us: 'Included on Every Check', them: 'Raw Charts Only' },
       { feature: 'Bio Link & DM Triggers', us: 'Included', them: 'Not Available' },
       { feature: 'Setup Time', us: 'Instant', them: 'Multi-Day Onboarding' },
@@ -76,8 +79,9 @@ const COMPETITORS: Record<string, {
     name: 'Social Blade',
     price: 'Legacy UI',
     tagline: 'Modern Social Blade Alternative With Sponsor & Hook Info',
-    painPoint: 'Social Blade only shows daily follower counts—it won&apos;t tell you who sponsors a creator or which Reel hooks actually drove their views. ViewInstaAnon turns public profile data into a clean report.',
+    painPoint: 'Social Blade only shows daily follower counts. It won\u2019t tell you who sponsors a creator, which Reel hooks drove their views, or whether those views hold up week after week. ViewInstaAnon\u2019s AI reads the last 12 posts and turns them into a clean, plain-English report.',
     rows: [
+      { feature: 'Deep AI Post Analysis', us: 'Reads Last 12 Posts: Hooks, Consistency & Ad Load', them: 'Follower Counts Only' },
       { feature: 'Sponsor & Promo Code Scan', us: 'Full Brand & Code List', them: 'Not Available' },
       { feature: 'Top Hook Breakdowns', us: 'Included', them: 'Not Available' },
       { feature: 'Bio Link & DM Triggers', us: 'Stan Store / ManyChat Look', them: 'Not Available' },
@@ -152,6 +156,9 @@ export default function CompetitorVsPage({ params }: Props) {
         </h1>
         <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
           {data.painPoint}
+        </p>
+        <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mt-4">
+          Here is the difference in one line: basic viewers hand you raw follower counts, and legacy suites hand you raw charts. ViewInstaAnon runs a deep AI check on the creator&apos;s last 12 posts — it reads view consistency, how often they post ads, the caption hooks behind their best-performing Reels, and where their bio link sends people — then writes it up in plain English.
         </p>
       </div>
 

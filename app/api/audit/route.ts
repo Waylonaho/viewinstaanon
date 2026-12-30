@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
+import { SchemaType } from '@google/generative-ai';
+import { generateGeminiJson, GEMINI_CAPACITY_MESSAGE } from '@/lib/gemini';
 import { supabaseAdmin } from '@/lib/supabase';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
 function computeValuationMetrics(params: {
   posts: any[];
@@ -145,10 +144,7 @@ export async function POST(req: NextRequest) {
     const engagementRate = followersCount > 0 ? Number(((avgInteractions / followersCount) * 100).toFixed(2)) : 0;
 
     // 3. Run Gemini 2.5 Flash Forensic Analysis (Structured JSON Output)
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash',
-      generationConfig: {
-        responseMimeType: 'application/json',
+    const generationConfig = {
         responseSchema: {
           type: SchemaType.OBJECT,
           properties: {
@@ -189,8 +185,7 @@ export async function POST(req: NextRequest) {
           },
           required: ['niche', 'ad_saturation_pct', 'detected_sponsors', 'outlier_breakdowns', 'funnel_stack'],
         },
-      },
-    });
+      };
 
     const prompt = `Analyze this public Instagram creator/brand profile for a B2B competitive intelligence report.
 Handle: @${rawUsername}
@@ -209,8 +204,48 @@ Instructions:
 4. Pick the top 3 performing posts (highest likes/views relative to average) and provide outlier_breakdowns with hook_pattern, why_it_worked, and a fill-in-the-blank stealable_template.
 5. Analyze funnel_stack: identify the link-in-bio platform (e.g., Beacons.ai, Systeme.io, Linktree, Shopify, Custom Domain), whether they use ManyChat-style DM triggers (e.g., "Comment WORD"), list the dm_keywords, and summarize their primary_offer.`;
 
-    const aiResult = await model.generateContent(prompt);
-    const analysis = JSON.parse(aiResult.response.text());
+    const ai = await generateGeminiJson<any>({ prompt, generationConfig });
+
+    if (!ai.ok) {
+      // AI is at capacity or unreachable. Still save the core public
+      // metrics so the report page works; the AI sections stay empty
+      // until a later refresh fills them in.
+      const fallbackRecord = {
+        username: rawUsername,
+        display_name: displayName,
+        niche: 'Creator & Brand',
+        bio,
+        bio_url: bioUrl,
+        followers_count: followersCount,
+        following_count: followingCount,
+        posts_count: postsCount,
+        engagement_rate: engagementRate,
+        ad_saturation_pct: 0,
+        detected_sponsors: [],
+        outlier_posts: [],
+        funnel_stack: {},
+        raw_posts: normalizedPosts,
+        updated_at: new Date().toISOString(),
+      };
+      await supabaseAdmin.from('audits').upsert(fallbackRecord, { onConflict: 'username' });
+      const fallbackValuation = computeValuationMetrics({
+        posts: normalizedPosts,
+        followersCount,
+        engagementRate,
+        niche: fallbackRecord.niche,
+      });
+      return NextResponse.json(
+        {
+          source: 'live-metrics-only',
+          ai_unavailable: true,
+          ai_message: GEMINI_CAPACITY_MESSAGE,
+          audit: { ...fallbackRecord, ...fallbackValuation },
+        },
+        { status: 200 }
+      );
+    }
+
+    const analysis = ai.data;
 
     // Merge outlier metrics with AI hook breakdowns
     const enrichedOutliers = (analysis.outlier_breakdowns || []).map((item: any) => {

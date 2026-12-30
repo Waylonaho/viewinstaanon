@@ -169,7 +169,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             <div className="flex items-center gap-3">
               <span className="w-6 h-px bg-rose-600" />
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400">
-                No Login Required
+                No Login Required — Deep AI Check on Every Report
               </span>
             </div>
 
@@ -178,7 +178,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             </h1>
 
             <p className="text-zinc-400 text-[15px] sm:text-base leading-relaxed max-w-lg">
-              Type in any public handle to see their real average views, past brand deals, and where they send their followers. No account needed.
+              Most tools just hand you a follower count. Ours reads the last dozen posts with AI — typical views, how often they run ads, the hooks behind their best Reels, and where the bio link sends people. Type in any public handle. No account needed.
             </p>
 
             {/* Search Bar */}
@@ -506,11 +506,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
         <section className="pt-20">
           <div className="max-w-2xl pb-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 block mb-2">
-              Why It Matters
+              The Deep AI Check
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-50">
-              Three things follower counts don&apos;t tell you.
+              What the AI reads that a follower count can&apos;t show you.
             </h2>
+            <p className="text-sm text-zinc-400 leading-relaxed mt-3">
+              Basic viewers stop at followers and likes. Our AI reads the actual posts — caption patterns, view consistency, and sponsor load — and turns them into a plain-English verdict you can act on.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/[0.12]">
@@ -520,7 +523,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 How often they post ads
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                We read their recent captions for #ad tags and promo codes so you can see who they&apos;ve worked with and whether they&apos;re already promoting a competitor.
+                The AI reads their recent captions for #ad tags, discount codes, and affiliate pushes, then adds it up as an ad-load percentage. You see who they&apos;ve worked with — and whether they&apos;re already promoting your competitor.
               </p>
             </div>
 
@@ -530,7 +533,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 Their typical views (not just one viral post)
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                One lucky Reel can make an account look way bigger than it is. We look at their middle-of-the-pack views across the last 12 posts and highlight the hooks that actually popped.
+                One lucky Reel can make an account look way bigger than it is. The AI checks view consistency across the last 12 posts, finds the middle-of-the-pack number, and breaks down the caption hooks behind the posts that beat it.
               </p>
             </div>
 
@@ -540,7 +543,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 Where they send their traffic
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                See if their bio links to a store, newsletter, or freebie—and find the exact &ldquo;comment WORD&rdquo; prompts they use to start DM conversations.
+                The AI names the bio-link platform behind the profile and spots &ldquo;comment WORD&rdquo; DM triggers, so you can see if they sell, take emails, or push a freebie — before you pay them a cent.
               </p>
             </div>
           </div>

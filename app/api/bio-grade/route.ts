@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { SchemaType } from '@google/generative-ai';
+import { generateGeminiJson } from '@/lib/gemini';
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,10 +9,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Please paste a valid Instagram bio.' }, { status: 400 });
     }
 
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash',
-      generationConfig: {
-        responseMimeType: 'application/json',
+    const generationConfig = {
         responseSchema: {
           type: SchemaType.OBJECT,
           properties: {
@@ -32,8 +28,7 @@ export async function POST(req: NextRequest) {
           },
           required: ['score', 'critique', 'rewrites'],
         },
-      },
-    });
+      };
 
     const prompt = `Grade this Instagram bio for conversion clarity, authority, and CTA strength in the "${niche || 'General Business/Creator'}" niche (max 150 characters per rewrite).
 Current Bio:
@@ -41,8 +36,14 @@ Current Bio:
 
 Return a score from 1-100, a sharp 2-sentence critique of what's hurting conversions, and 3 high-converting rewrite options (Authority Angle, Direct-Response Offer Angle, and Social Proof Angle).`;
 
-    const result = await model.generateContent(prompt);
-    return NextResponse.json(JSON.parse(result.response.text()));
+    const ai = await generateGeminiJson({ prompt, generationConfig });
+    if (!ai.ok) {
+      return NextResponse.json(
+        { error: 'message' in ai ? ai.message : 'AI is busy right now. Please try again in a few minutes.', ai_unavailable: true },
+        { status: 503 }
+      );
+    }
+    return NextResponse.json(ai.data);
   } catch {
     return NextResponse.json({ error: 'Failed to grade bio. Try again.' }, { status: 500 });
   }

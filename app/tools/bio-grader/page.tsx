@@ -86,6 +86,12 @@ export default function BioGraderPage() {
         </button>
       </form>
 
+      {result?.error && (
+        <div className="p-4 bg-amber-950/30 border border-amber-500/40 text-amber-200 text-xs sm:text-sm mb-8">
+          {result.error}
+        </div>
+      )}
+
       {result && !result.error && (
         <div className="space-y-6 mb-10">
           <div className="surface-card p-6 flex items-center gap-6">

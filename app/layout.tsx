@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     template: "%s | ViewInstaAnon",
   },
   description:
-    "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+    "Deep AI check of any public Instagram account: typical Reel views, how often they post ads, the hooks behind their best posts, and where the bio link goes. No Instagram login needed.",
   alternates: { canonical: "https://viewinstaanon.com/" },
   openGraph: {
     title: "ViewInstaAnon — Public Instagram Media Research",
     description:
-      "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+      "Deep AI check of any public Instagram account: typical Reel views, how often they post ads, the hooks behind their best posts, and where the bio link goes. No Instagram login needed.",
     url: "https://viewinstaanon.com/",
     siteName: "ViewInstaAnon",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ViewInstaAnon — Public Instagram Media Research",
     description:
-      "Review historical brand deals, last-12 median Reel views, and link-in-bio checkout routes on public Instagram accounts without connecting your own profile.",
+      "Deep AI check of any public Instagram account: typical Reel views, how often they post ads, the hooks behind their best posts, and where the bio link goes. No Instagram login needed.",
   },
 };
 

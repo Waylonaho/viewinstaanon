@@ -20,8 +20,8 @@ export default async function OgImage({
 
   try {
     const { data } = await supabaseAdmin
-      .from('creator_audits')
-      .select('followers_count, engagement_rate, median_views_last_12, niche')
+      .from('audits')
+      .select('followers_count, engagement_rate, niche, raw_posts')
       .eq('username', handle)
       .maybeSingle();
 
@@ -32,8 +32,17 @@ export default async function OgImage({
       if (data.engagement_rate !== null && data.engagement_rate !== undefined) {
         engagement = `${data.engagement_rate}%`;
       }
-      if (data.median_views_last_12) {
-        medianViews = Number(data.median_views_last_12).toLocaleString();
+      const videoViews = (Array.isArray(data.raw_posts) ? data.raw_posts : [])
+        .map((p: any) => Number(p?.views || 0))
+        .filter((v: number) => v > 0)
+        .sort((a: number, b: number) => a - b);
+      if (videoViews.length > 0) {
+        const mid = Math.floor(videoViews.length / 2);
+        const median =
+          videoViews.length % 2 !== 0
+            ? videoViews[mid]
+            : Math.round((videoViews[mid - 1] + videoViews[mid]) / 2);
+        medianViews = median.toLocaleString();
       }
       if (data.niche) {
         niche = data.niche;

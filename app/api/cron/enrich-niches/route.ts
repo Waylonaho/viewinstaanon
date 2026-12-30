@@ -1,9 +1,8 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
+import { SchemaType } from '@google/generative-ai';
+import { generateGeminiJson } from '@/lib/gemini';
 import { supabaseAdmin } from '@/lib/supabase';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
 const BATCH_SIZE = 3; // Safe per-run limit to avoid timeouts & rate limits
 const STALE_AFTER_DAYS = 7;
@@ -95,10 +94,7 @@ export async function GET(req: NextRequest) {
         const avgInteractions = normalizedPosts.length > 0 ? totalInteractions / normalizedPosts.length : 0;
         const engagementRate = followersCount > 0 ? Number(((avgInteractions / followersCount) * 100).toFixed(2)) : 0;
 
-        const model = genAI.getGenerativeModel({
-          model: 'gemini-2.5-flash',
-          generationConfig: {
-            responseMimeType: 'application/json',
+        const generationConfig = {
             responseSchema: {
               type: SchemaType.OBJECT,
               properties: {
@@ -139,8 +135,7 @@ export async function GET(req: NextRequest) {
               },
               required: ['niche', 'ad_saturation_pct', 'detected_sponsors', 'outlier_breakdowns', 'funnel_stack'],
             },
-          },
-        });
+          };
 
         const prompt = `Analyze this public Instagram creator/brand profile for a B2B competitive intelligence report.
 Handle: @${handle}
@@ -159,8 +154,14 @@ Instructions:
 4. Pick the top 3 performing posts (highest likes/views relative to average) and provide outlier_breakdowns with hook_pattern, why_it_worked, and a fill-in-the-blank stealable_template.
 5. Analyze funnel_stack: identify the link-in-bio platform, whether they use ManyChat-style DM triggers, list the dm_keywords, and summarize their primary_offer.`;
 
-        const aiResult = await model.generateContent(prompt);
-        const analysis = JSON.parse(aiResult.response.text());
+        const ai = await generateGeminiJson<any>({ prompt, generationConfig });
+        if (!ai.ok) {
+          // AI at capacity: leave the stored row untouched and retry
+          // on the next cron run instead of overwriting good data.
+          results.push({ username: handle, status: 'skipped', error: 'AI at capacity' });
+          continue;
+        }
+        const analysis = ai.data;
 
         const enrichedOutliers = (analysis.outlier_breakdowns || []).map((item: any) => {
           const matchedPost = normalizedPosts.find((p: any) => p.shortcode === item.shortcode) || normalizedPosts[0] || {};

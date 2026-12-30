@@ -9,7 +9,7 @@ export function buildSoftwareAppSchema() {
     operatingSystem: 'Web',
     url: BASE_URL,
     description:
-      'Check any public Instagram account without logging in: engagement rate, how often they post ads, typical Reel views, and where their bio link goes.',
+      'Deep AI check of any public Instagram account without logging in: typical Reel views, view consistency, ad-load share, the hooks behind top posts, and where the bio link goes.',
     offers: [
       {
         '@type': 'Offer',

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 const TITLE = 'Compare Two Instagram Accounts';
 const DESCRIPTION =
-  'Put any two public Instagram accounts side by side to compare followers, engagement, typical Reel views, rough post prices, and ad post share. Free, no Instagram login needed.';
+  'Put any two public Instagram accounts side by side after a deep AI check of both: typical Reel views, engagement consistency, rough post prices, ad-load share, and bio-link setup. Free, no Instagram login needed.';
 const URL = 'https://viewinstaanon.com/compare';
 
 export const metadata: Metadata = {

@@ -231,6 +231,16 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
       )}
 
+      {audit.ai_unavailable && (
+        <div className="p-4 bg-amber-950/30 border border-amber-500/40 text-amber-200 text-xs sm:text-sm mb-6 flex items-start gap-2.5 print:hidden">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>
+            {audit.ai_message ||
+              'Our AI analysis engine is temporarily at capacity right now. Your core public metrics are still shown below—please try again in a few minutes.'}
+          </span>
+        </div>
+      )}
+
       {/* Top Account Card */}
       <div className="surface-card p-6 sm:p-8 mb-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">

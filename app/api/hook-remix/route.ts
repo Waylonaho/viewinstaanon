@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { SchemaType } from '@google/generative-ai';
+import { generateGeminiJson } from '@/lib/gemini';
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,10 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash',
-      generationConfig: {
-        responseMimeType: 'application/json',
+    const generationConfig = {
         responseSchema: {
           type: SchemaType.OBJECT,
           properties: {
@@ -48,8 +44,7 @@ export async function POST(req: NextRequest) {
           },
           required: ['variations'],
         },
-      },
-    });
+      };
 
     const prompt = `You are a viral short-form Instagram Reels copywriter.
 Take the proven viral hook structure below and rewrite 3 high-retention variations specifically tailored for the user's target niche.
@@ -65,14 +60,19 @@ Rules:
 3. Make each of the 3 angles distinct (e.g., "Contrarian / Myth-Busting", "Specific Outcome / Case Study", "Costly Mistake Warning").
 4. Include a clear comment-keyword or bio-link cta_line tailored to the target niche.`;
 
-    const result = await model.generateContent(prompt);
-    const parsed = JSON.parse(result.response.text());
+    const ai = await generateGeminiJson<any>({ prompt, generationConfig });
+    if (!ai.ok) {
+      return NextResponse.json(
+        { error: 'message' in ai ? ai.message : 'AI is busy right now. Please try again in a few minutes.', ai_unavailable: true },
+        { status: 503 }
+      );
+    }
+    const parsed = ai.data;
 
     return NextResponse.json({
       variations: Array.isArray(parsed.variations) ? parsed.variations.slice(0, 3) : [],
     });
   } catch (err) {
-    console.error('Hook Remix Error:', err);
     return NextResponse.json(
       { error: 'Could not generate hook remixes right now. Please try again.' },
       { status: 500 }

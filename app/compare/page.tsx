@@ -91,7 +91,7 @@ export default function CompareCreatorsPage() {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Web',
           description:
-            'Free side-by-side comparison of two public Instagram accounts: followers, engagement rate, median Reel views, estimated sponsor rates, and ad post share. No Instagram login needed.',
+            'Free side-by-side comparison of two public Instagram accounts with a deep AI check: typical Reel views, view consistency, engagement, estimated sponsor rates, ad-load share, and bio-link setup. No Instagram login needed.',
           offers: {
             '@type': 'Offer',
             price: '0',
@@ -102,13 +102,13 @@ export default function CompareCreatorsPage() {
       />
       <div className="max-w-2xl mb-10">
         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-rose-500 block mb-2">
-          Side-by-Side Check
+          Side-by-Side Check — Deep AI Analysis on Both Accounts
         </span>
         <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-50 mb-3 leading-[1.06]">
           Compare Two Instagram Accounts
         </h1>
         <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          Put any two public accounts next to each other to compare real views, engagement, rough post prices, and how often they post ads.
+          Basic viewers only dump follower counts side by side. We run the same deep AI check on both accounts first — typical views across the last 12 posts, ad-load share, caption hook patterns, and bio-link setup — then put the results next to each other so the better bet is obvious.
         </p>
       </div>
 

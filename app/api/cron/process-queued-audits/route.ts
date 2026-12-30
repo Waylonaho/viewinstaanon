@@ -51,7 +51,7 @@ export async function GET(req: Request) {
       const auditPayload = await auditRes.json().catch(() => null);
 
       if (auditRes.ok && auditPayload?.audit) {
-        await sendQueuedAuditReadyEmail({
+        const emailResult = await sendQueuedAuditReadyEmail({
           to: row.email,
           username: handle,
           followersCount: auditPayload.audit.followers_count,
@@ -61,12 +61,20 @@ export async function GET(req: Request) {
           rateHigh: auditPayload.audit.est_sponsor_rate_high,
         });
 
-        await supabaseAdmin
-          .from('queued_audits')
-          .update({ status: 'completed' })
-          .eq('id', row.id);
-
-        processed += 1;
+        if (emailResult.ok) {
+          await supabaseAdmin
+            .from('queued_audits')
+            .update({ status: 'completed' })
+            .eq('id', row.id);
+          processed += 1;
+        } else {
+          // Email failed (for example, DNS still propagating). Keep the
+          // row for retry instead of marking it completed.
+          await supabaseAdmin
+            .from('queued_audits')
+            .update({ status: 'retry_needed' })
+            .eq('id', row.id);
+        }
       } else {
         await supabaseAdmin
           .from('queued_audits')
