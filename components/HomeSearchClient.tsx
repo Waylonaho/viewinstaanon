@@ -162,10 +162,10 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
   return (
     <div className="w-full">
       {/* Split Hairline Hero */}
-      <section className="w-full border-b border-white/[0.09]">
+      <section className="w-full border-b border-white/[0.12]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           {/* Left Column: Plain-English Pitch & Search */}
-          <div className="lg:col-span-6 px-4 sm:px-6 lg:pr-12 py-12 sm:py-16 lg:py-20 lg:border-r border-white/[0.09] space-y-7">
+          <div className="lg:col-span-6 px-4 sm:px-6 lg:pr-12 py-12 sm:py-16 lg:py-20 lg:border-r border-white/[0.12] space-y-7">
             <div className="flex items-center gap-3">
               <span className="w-6 h-px bg-rose-600" />
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400">
@@ -184,7 +184,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             {/* Search Bar */}
             <form
               onSubmit={handleAudit}
-              className="flex flex-col sm:flex-row border border-white/[0.16] bg-[#111114]"
+              className="flex flex-col sm:flex-row border border-white/[0.12] bg-[#0d0d10]"
             >
               <div className="relative flex-1 flex items-center border-b sm:border-b-0 sm:border-r border-white/[0.12]">
                 <span className="pl-4 font-mono text-zinc-500 text-sm select-none">@</span>
@@ -250,8 +250,8 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 border border-white/[0.09] bg-[#09090b]">
-                  <div className="p-3 border-r border-white/[0.09]">
+                <div className="grid grid-cols-2 border border-white/[0.12] bg-[#09090b]">
+                  <div className="p-3 border-r border-white/[0.12]">
                     <span className="font-mono text-[10px] uppercase text-zinc-500 block">Avg. Engagement</span>
                     <span className="font-mono text-base font-bold text-emerald-400">
                       {rateLimitData.avg_engagement_rate}%
@@ -275,7 +275,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                     <label className="text-[11px] font-medium text-zinc-300 block">
                       Email me the @{rateLimitData.username} report when it finishes:
                     </label>
-                    <div className="flex flex-col sm:flex-row border border-white/[0.14] bg-[#09090b]">
+                    <div className="flex flex-col sm:flex-row border border-white/[0.12] bg-[#09090b]">
                       <input
                         type="email"
                         required
@@ -302,17 +302,17 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
           {/* Right Column: Live Snapshot Card */}
           <div className="lg:col-span-6 px-4 sm:px-6 lg:pl-12 py-10 lg:py-16 bg-[#0d0d10] flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/[0.09]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/[0.12]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-500">
                   Example Report
                 </span>
-                <div className="flex border border-white/[0.1]">
+                <div className="flex border border-white/[0.12]">
                   {SAMPLE_PROFILES.map((s, idx) => (
                     <button
                       key={s.handle}
                       type="button"
                       onClick={() => setSampleIdx(idx)}
-                      className={`font-mono text-[11px] px-2.5 py-1 transition-colors cursor-pointer border-r last:border-r-0 border-white/[0.1] ${
+                      className={`font-mono text-[11px] px-2.5 py-1 transition-colors cursor-pointer border-r last:border-r-0 border-white/[0.12] ${
                         sampleIdx === idx
                           ? 'bg-zinc-100 text-zinc-950 font-bold'
                           : 'bg-[#09090b] text-zinc-400 hover:text-zinc-100'
@@ -324,7 +324,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              <div className="flex items-start justify-between gap-4 py-5 border-b border-white/[0.09]">
+              <div className="flex items-start justify-between gap-4 py-5 border-b border-white/[0.12]">
                 <div>
                   <div className="flex flex-wrap items-baseline gap-2.5">
                     <span className="font-mono text-lg font-bold text-zinc-50">
@@ -345,7 +345,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </button>
               </div>
 
-              <div className="py-5 border-b border-white/[0.09]">
+              <div className="py-5 border-b border-white/[0.12]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-500 block mb-1">
                   Rough Price Per Post
                 </span>
@@ -354,12 +354,12 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 border-b border-white/[0.09]">
-                <div className="py-3.5 pr-3 border-r border-white/[0.09]">
+              <div className="grid grid-cols-3 border-b border-white/[0.12]">
+                <div className="py-3.5 pr-3 border-r border-white/[0.12]">
                   <span className="font-mono text-[10px] uppercase text-zinc-500 block">Followers</span>
                   <span className="font-mono text-sm font-bold text-zinc-100">{activeSample.followers}</span>
                 </div>
-                <div className="py-3.5 px-3 border-r border-white/[0.09]">
+                <div className="py-3.5 px-3 border-r border-white/[0.12]">
                   <span className="font-mono text-[10px] uppercase text-zinc-500 block">Median Views</span>
                   <span className="font-mono text-sm font-bold text-zinc-100">{activeSample.medianViews}</span>
                 </div>
@@ -369,12 +369,12 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              <div className="py-5 border-b border-white/[0.09]">
+              <div className="py-5 border-b border-white/[0.12]">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-500 mb-3">
                   <span>Last 12 Posts</span>
                   <span>Ad Posts: {activeSample.adLoad}</span>
                 </div>
-                <div className="h-14 flex items-end gap-1.5 border-b border-white/[0.2] pb-px">
+                <div className="h-14 flex items-end gap-1.5 border-b border-white/[0.12] pb-px">
                   {activeSample.bars.map((val, i) => (
                     <div
                       key={i}
@@ -387,7 +387,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 </div>
               </div>
 
-              <div className="flex border-b border-white/[0.09]">
+              <div className="flex border-b border-white/[0.12]">
                 {(
                   [
                     { id: 'sponsors', label: 'Sponsors' },
@@ -399,9 +399,9 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                     key={t.id}
                     type="button"
                     onClick={() => setPreviewTab(t.id)}
-                    className={`font-mono text-[11px] uppercase tracking-[0.05em] px-3.5 py-2.5 border-r border-white/[0.09] transition-colors cursor-pointer ${
+                    className={`font-mono text-[11px] uppercase tracking-[0.05em] px-3.5 py-2.5 border-r border-white/[0.12] transition-colors cursor-pointer ${
                       previewTab === t.id
-                        ? 'bg-[#16161a] text-zinc-50 font-bold'
+                        ? 'bg-[#0d0d10] text-zinc-50 font-bold'
                         : 'text-zinc-500 hover:text-zinc-200'
                     }`}
                   >
@@ -437,7 +437,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
       </section>
 
       {/* Plain-English Summary Strip */}
-      <div className="w-full border-b border-white/[0.09] bg-[#0c0c0e]">
+      <div className="w-full border-b border-white/[0.12] bg-[#0d0d10]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400">
           <span className="text-zinc-500">What You Get</span>
           <span>Real median views</span>
@@ -452,7 +452,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
         {/* Recently Checked Accounts */}
         {featuredAudits.length > 0 && (
           <section className="pt-16">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/[0.09] mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/[0.12] mb-6">
               <div>
                 <h2 className="text-xl font-bold text-zinc-50">
                   Recently Checked Accounts
@@ -469,12 +469,12 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/[0.09]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/[0.12]">
               {featuredAudits.map((item) => (
                 <a
                   key={item.username}
                   href={`/audit/${item.username}`}
-                  className="group p-5 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between"
+                  className="group p-5 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-2 mb-1">
@@ -488,7 +488,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                     <p className="text-xs text-zinc-500 truncate mb-5">{item.display_name}</p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-white/[0.07] font-mono text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-white/[0.12] font-mono text-xs">
                     <span className="text-zinc-400">
                       {Number(item.followers_count || 0).toLocaleString()} followers
                     </span>
@@ -513,8 +513,8 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/[0.09]">
-            <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/[0.12]">
+            <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12]">
               <SponsorshipDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
                 How often they post ads
@@ -524,7 +524,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               </p>
             </div>
 
-            <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
+            <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12]">
               <OutlierCurveDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
                 Their typical views (not just one viral post)
@@ -534,13 +534,13 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               </p>
             </div>
 
-            <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09]">
+            <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12]">
               <FunnelTopologyDiagram />
               <h3 className="text-base font-bold text-zinc-100 mb-2">
                 Where they send their traffic
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                See if their bio links to a store, newsletter, or freebie—and find the exact &ldquo;comment WORD&rdquo; triggers they use to pull people into DMs.
+                See if their bio links to a store, newsletter, or freebie—and find the exact &ldquo;comment WORD&rdquo; prompts they use to start DM conversations.
               </p>
             </div>
           </div>
@@ -548,14 +548,14 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
 
         {/* Free Tools */}
         <section className="pt-20">
-          <div className="pb-4 border-b border-white/[0.09]">
+          <div className="pb-4 border-b border-white/[0.12]">
             <h2 className="text-lg font-bold text-zinc-100">Free Browser Tools</h2>
             <p className="text-xs text-zinc-400 mt-1">
               Free tools you can use right in your browser. Nothing to sign up for.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-white/[0.09]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-white/[0.12]">
             {[
               {
                 href: '/compare',
@@ -581,7 +581,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
               <a
                 key={tool.href}
                 href={tool.href}
-                className="group p-5 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors"
+                className="group p-5 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors"
               >
                 <div className="font-bold text-zinc-100 text-sm mb-1.5 group-hover:text-rose-500 transition-colors">
                   {tool.title}
@@ -608,7 +608,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
 
           <div className="grid grid-cols-1 md:grid-cols-2 border border-white/[0.12]">
             {/* Solo Plan */}
-            <div className="p-8 bg-[#111114] border-b md:border-b-0 md:border-r border-white/[0.12] flex flex-col justify-between">
+            <div className="p-8 bg-[#0d0d10] border-b md:border-b-0 md:border-r border-white/[0.12] flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-400">
                   Solo Plan
@@ -645,7 +645,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                 href="https://buy.stripe.com/7sYcN52pz8MZc9u8K52VG01"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-bold text-center text-xs uppercase tracking-[0.06em] border border-white/[0.16] transition-colors"
+                className="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-bold text-center text-xs uppercase tracking-[0.06em] border border-white/[0.12] transition-colors"
               >
                 Start Solo Plan
               </a>
@@ -658,7 +658,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                   <span className="font-mono text-xs uppercase tracking-[0.08em] text-rose-500">
                     Agency Plan
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-300 border border-white/[0.18] px-2 py-0.5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-300 border border-white/[0.12] px-2 py-0.5">
                     For Teams
                   </span>
                 </div>
@@ -685,7 +685,7 @@ export default function HomeSearchClient({ featuredAudits }: { featuredAudits: a
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-rose-500 shrink-0" />
-                    <span>Skip to the front of the lookup queue</span>
+                    <span>Goes to the front of the lookup queue</span>
                   </li>
                 </ul>
               </div>

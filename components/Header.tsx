@@ -16,7 +16,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="w-full border-b border-white/[0.09] bg-[#09090b] sticky top-0 z-50 print:hidden">
+    <header className="w-full border-b border-white/[0.12] bg-[#09090b] sticky top-0 z-50 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <a href="/" className="flex items-center gap-2.5">
           <BrandMark size={24} />
@@ -66,13 +66,13 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="md:hidden border-t border-white/[0.09] bg-[#09090b] px-4 py-4 space-y-1">
+        <div className="md:hidden border-t border-white/[0.12] bg-[#09090b] px-4 py-4 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block py-2.5 text-sm text-zinc-300 hover:text-white border-b border-white/[0.06]"
+              className="block py-2.5 text-sm text-zinc-300 hover:text-white border-b border-white/[0.12]"
             >
               {link.label}
             </a>

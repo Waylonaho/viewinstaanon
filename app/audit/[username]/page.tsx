@@ -9,11 +9,25 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const clean = params.username.toLowerCase();
-  const { data: audit } = await supabaseAdmin
-    .from('audits')
-    .select('username, display_name, niche, followers_count, engagement_rate, ad_saturation_pct')
-    .eq('username', clean)
-    .single();
+  let audit: {
+    username: string;
+    display_name: string | null;
+    niche: string | null;
+    followers_count: number | null;
+    engagement_rate: number | null;
+    ad_saturation_pct: number | null;
+  } | null = null;
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('audits')
+      .select('username, display_name, niche, followers_count, engagement_rate, ad_saturation_pct')
+      .eq('username', clean)
+      .maybeSingle();
+    if (error) throw error;
+    audit = data;
+  } catch (err) {
+    console.error(`Audit metadata query failed for ${clean}:`, err);
+  }
 
   if (!audit) {
     return { title: `@${clean} Instagram Account Report`, robots: { index: false, follow: true } };

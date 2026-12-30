@@ -43,14 +43,14 @@ export default function SafeZonePage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
         <div className="surface-card p-6 space-y-5">
-          <label className="flex flex-col items-center justify-center border border-dashed border-white/[0.2] hover:border-rose-500 p-8 cursor-pointer transition-colors bg-[#09090b]">
+          <label className="flex flex-col items-center justify-center border border-dashed border-white/[0.12] hover:border-rose-500 p-8 cursor-pointer transition-colors bg-[#09090b]">
             <Upload className="w-7 h-7 text-rose-500 mb-2.5" />
             <span className="text-sm font-bold text-zinc-100">Pick a 9:16 Image or MP4</span>
             <span className="text-xs text-zinc-500 mt-1">Stays in your browser — never uploaded</span>
             <input type="file" accept="image/*,video/*" onChange={handleFile} className="hidden" />
           </label>
 
-          <div className="flex items-center justify-between px-4 py-3 bg-[#09090b] border border-white/[0.09]">
+          <div className="flex items-center justify-between px-4 py-3 bg-[#09090b] border border-white/[0.12]">
             <span className="text-xs font-medium text-zinc-300">Show UI Danger Zones</span>
             <button
               type="button"
@@ -58,14 +58,14 @@ export default function SafeZonePage() {
               className={`font-mono text-[11px] uppercase px-3 py-1 border transition-colors cursor-pointer ${
                 showOverlay
                   ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
-                  : 'bg-[#111114] text-zinc-400 border-white/[0.12]'
+                  : 'bg-[#0d0d10] text-zinc-400 border-white/[0.12]'
               }`}
             >
               {showOverlay ? 'Overlay ON' : 'Overlay OFF'}
             </button>
           </div>
 
-          <div className="p-4 bg-[#09090b] border border-white/[0.09] text-xs text-zinc-400 space-y-2">
+          <div className="p-4 bg-[#09090b] border border-white/[0.12] text-xs text-zinc-400 space-y-2">
             <p className="font-bold text-zinc-200 flex items-center gap-1.5">
               <Eye className="w-4 h-4 text-rose-500" /> Safe Margins (1080 × 1920):
             </p>
@@ -123,12 +123,12 @@ export default function SafeZonePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.12]">
           <TrackedAffiliateLink
             partner="opusclip"
             href={AFFILIATE_LINKS.opusclip}
             placement="safe_zone_tool"
-            className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex items-start justify-between gap-4"
+            className="p-4 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
               <span className="text-xs font-bold text-zinc-100 flex items-center gap-1.5">
@@ -147,7 +147,7 @@ export default function SafeZonePage() {
             partner="metricool"
             href={AFFILIATE_LINKS.metricool}
             placement="safe_zone_tool"
-            className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex items-start justify-between gap-4"
+            className="p-4 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex items-start justify-between gap-4"
           >
             <div className="space-y-1">
               <span className="text-xs font-bold text-zinc-100 flex items-center gap-1.5">

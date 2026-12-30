@@ -28,7 +28,7 @@ const NICHE_MAP: Record<string, { title: string; dbName: string; summary: string
   'personal-finance-investing': {
     title: 'Personal Finance & Investing',
     dbName: 'Personal Finance & Investing',
-    summary: 'Look at affiliate disclosures, course links, and comment-to-DM words used by finance accounts.',
+    summary: 'Look at affiliate disclosures, course links, and the comment prompts finance accounts use to start DMs.',
   },
   'real-estate-architecture': {
     title: 'Real Estate & Architecture',
@@ -130,18 +130,18 @@ export default async function NicheLeaderboardPage({ params }: Props) {
 
       {/* Category Summary Cards */}
       {list.length > 0 && (
-      <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.09] mb-10">
-        <div className="p-5 bg-[#111114] border-r border-b border-white/[0.09]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.12] mb-10">
+        <div className="p-5 bg-[#0d0d10] border-r border-b border-white/[0.12]">
           <span className="font-mono text-[10px] uppercase text-zinc-500 block">Accounts Checked</span>
           <span className="font-mono text-2xl font-bold text-zinc-50 mt-1 block">
             {list.length} Profiles
           </span>
         </div>
-        <div className="p-5 bg-[#111114] border-r border-b border-white/[0.09]">
+        <div className="p-5 bg-[#0d0d10] border-r border-b border-white/[0.12]">
           <span className="font-mono text-[10px] uppercase text-zinc-500 block">Avg. Engagement</span>
           <span className="font-mono text-2xl font-bold text-emerald-400 mt-1 block">{avgER === null ? '—' : `${avgER}%`}</span>
         </div>
-        <div className="p-5 bg-[#111114] border-r border-b border-white/[0.09]">
+        <div className="p-5 bg-[#0d0d10] border-r border-b border-white/[0.12]">
           <span className="font-mono text-[10px] uppercase text-zinc-500 block">Avg. Ad Posts</span>
           <span className="font-mono text-2xl font-bold text-amber-400 mt-1 block">{avgAdPct === null ? '—' : `${avgAdPct}%`}</span>
         </div>
@@ -169,7 +169,7 @@ export default async function NicheLeaderboardPage({ params }: Props) {
             </a>
             <a
               href="/niche"
-              className="px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-100 font-bold text-xs uppercase tracking-[0.05em] border border-white/[0.14] transition-colors"
+              className="px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-100 font-bold text-xs uppercase tracking-[0.05em] border border-white/[0.12] transition-colors"
             >
               Browse Other Categories
             </a>
@@ -180,7 +180,7 @@ export default async function NicheLeaderboardPage({ params }: Props) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.09] bg-[#09090b] font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-500">
+              <tr className="border-b border-white/[0.12] bg-[#09090b] font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-500">
                 <th className="p-4">Account</th>
                 <th className="p-4">Followers</th>
                 <th className="p-4">Engagement</th>
@@ -189,11 +189,11 @@ export default async function NicheLeaderboardPage({ params }: Props) {
                 <th className="p-4 text-right">Report</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08] text-sm">
+            <tbody className="divide-y divide-white/[0.12] text-sm">
               {list.map((acc) => {
                 const isReady = Number(acc.followers_count || 0) > 0;
                 return (
-                  <tr key={acc.username} className="hover:bg-[#111114] transition-colors">
+                  <tr key={acc.username} className="hover:bg-[#0d0d10] transition-colors">
                     <td className="p-4">
                       <a
                         href={`/audit/${acc.username}`}
@@ -256,7 +256,7 @@ export default async function NicheLeaderboardPage({ params }: Props) {
       </div>
 
       {/* Cross-Link All Categories */}
-      <div className="border-t border-white/[0.09] pt-8">
+      <div className="border-t border-white/[0.12] pt-8">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400 mb-4">
           All 10 Categories
         </h2>

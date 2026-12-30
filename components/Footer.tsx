@@ -4,9 +4,9 @@ const STRIPE_PORTAL_URL = 'https://billing.stripe.com/p/login/28E14n6FFd3fgpK8K5
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-white/[0.09] bg-[#09090b] pt-14 pb-10 px-4 sm:px-6 text-xs text-zinc-500 print:hidden">
+    <footer className="w-full border-t border-white/[0.12] bg-[#09090b] pt-14 pb-10 px-4 sm:px-6 text-xs text-zinc-500 print:hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.09]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.12]">
           <div className="md:col-span-4 space-y-3.5">
             <a href="/" className="inline-flex items-center gap-2.5">
               <BrandMark size={22} />

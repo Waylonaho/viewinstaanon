@@ -80,7 +80,7 @@ const COMPETITORS: Record<string, {
     rows: [
       { feature: 'Sponsor & Promo Code Scan', us: 'Full Brand & Code List', them: 'Not Available' },
       { feature: 'Top Hook Breakdowns', us: 'Included', them: 'Not Available' },
-      { feature: 'Bio Link & DM Triggers', us: 'Stan Store / ManyChat Check', them: 'Not Available' },
+      { feature: 'Bio Link & DM Triggers', us: 'Stan Store / ManyChat Look', them: 'Not Available' },
       { feature: 'Client Pitch PDFs', us: 'Clean Print & PDF Export', them: 'Ad-Heavy Pages' },
       { feature: 'Look & Feel', us: 'Clean Modern Layout', them: 'Old Tables' },
     ],
@@ -160,24 +160,24 @@ export default function CompetitorVsPage({ params }: Props) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.09] bg-[#09090b]">
+              <tr className="border-b border-white/[0.12] bg-[#09090b]">
                 <th className="p-4 font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-500">Feature</th>
-                <th className="p-4 border-l border-white/[0.09] text-sm font-bold text-zinc-50">ViewInstaAnon</th>
-                <th className="p-4 border-l border-white/[0.09] text-sm font-bold text-zinc-400">
+                <th className="p-4 border-l border-white/[0.12] text-sm font-bold text-zinc-50">ViewInstaAnon</th>
+                <th className="p-4 border-l border-white/[0.12] text-sm font-bold text-zinc-400">
                   {data.name} <span className="font-mono text-xs text-zinc-500">({data.price})</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08] text-sm">
+            <tbody className="divide-y divide-white/[0.12] text-sm">
               {data.rows.map((row, i) => (
-                <tr key={i} className="hover:bg-[#111114] transition-colors">
+                <tr key={i} className="hover:bg-[#0d0d10] transition-colors">
                   <td className="p-4 font-medium text-zinc-200">{row.feature}</td>
-                  <td className="p-4 border-l border-white/[0.09] font-bold text-emerald-400">
+                  <td className="p-4 border-l border-white/[0.12] font-bold text-emerald-400">
                     <span className="inline-flex items-center gap-2">
                       <Check className="w-4 h-4 shrink-0" /> {row.us}
                     </span>
                   </td>
-                  <td className="p-4 border-l border-white/[0.09] text-zinc-400">
+                  <td className="p-4 border-l border-white/[0.12] text-zinc-400">
                     <span className="inline-flex items-center gap-2">
                       <X className="w-4 h-4 text-zinc-600 shrink-0" /> {row.them}
                     </span>
@@ -238,7 +238,7 @@ export default function CompetitorVsPage({ params }: Props) {
           </a>
           <a
             href="/compare"
-            className="px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-100 font-bold text-xs uppercase tracking-[0.05em] border border-white/[0.14] transition-colors"
+            className="px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-100 font-bold text-xs uppercase tracking-[0.05em] border border-white/[0.12] transition-colors"
           >
             Compare Two
           </a>

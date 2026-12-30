@@ -4,7 +4,7 @@ export function SponsorshipDiagram() {
       viewBox="0 0 240 84"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.09]"
+      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.12]"
       aria-hidden="true"
     >
       <line x1="12" y1="22" x2="228" y2="22" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
@@ -33,7 +33,7 @@ export function OutlierCurveDiagram() {
       viewBox="0 0 240 84"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.09]"
+      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.12]"
       aria-hidden="true"
     >
       <line
@@ -63,23 +63,23 @@ export function FunnelTopologyDiagram() {
       viewBox="0 0 240 84"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.09]"
+      className="w-full h-20 mb-5 bg-[#09090b] border border-white/[0.12]"
       aria-hidden="true"
     >
       <line x1="56" y1="42" x2="100" y2="42" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
       <polyline points="136,42 158,42 158,24 180,24" stroke="#38BDF8" strokeWidth="1.25" fill="none" />
       <polyline points="136,42 158,42 158,60 180,60" stroke="rgba(255,255,255,0.22)" strokeWidth="1" fill="none" />
 
-      <rect x="20" y="31" width="36" height="22" fill="#111114" stroke="rgba(255,255,255,0.22)" />
+      <rect x="20" y="31" width="36" height="22" fill="#0d0d10" stroke="rgba(255,255,255,0.22)" />
       <rect x="35" y="39" width="6" height="6" fill="#FAFAFA" />
 
-      <rect x="100" y="29" width="36" height="26" fill="#111114" stroke="#38BDF8" />
+      <rect x="100" y="29" width="36" height="26" fill="#0d0d10" stroke="#38BDF8" />
       <rect x="115" y="39" width="6" height="6" fill="#38BDF8" />
 
-      <rect x="180" y="15" width="40" height="18" fill="#111114" stroke="rgba(56,189,248,0.6)" />
+      <rect x="180" y="15" width="40" height="18" fill="#0d0d10" stroke="rgba(56,189,248,0.6)" />
       <line x1="188" y1="24" x2="212" y2="24" stroke="#38BDF8" strokeWidth="1.5" />
 
-      <rect x="180" y="51" width="40" height="18" fill="#111114" stroke="rgba(255,255,255,0.18)" />
+      <rect x="180" y="51" width="40" height="18" fill="#0d0d10" stroke="rgba(255,255,255,0.18)" />
       <line x1="188" y1="60" x2="208" y2="60" stroke="#71717a" strokeWidth="1.5" />
     </svg>
   );

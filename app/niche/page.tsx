@@ -35,7 +35,7 @@ const CATEGORIES = [
   {
     slug: 'personal-finance-investing',
     title: 'Personal Finance & Investing',
-    summary: 'Money educators, #ad disclosures, and comment-to-DM keyword words.',
+    summary: 'Money educators, #ad disclosures, and comment prompts that start DMs.',
   },
   {
     slug: 'real-estate-architecture',
@@ -91,14 +91,14 @@ export default async function NicheIndexHubPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
+      <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.12]">
         {CATEGORIES.map((cat) => {
           const indexedCount = countByNiche[cat.title] || 0;
           return (
             <a
               key={cat.slug}
               href={`/niche/${cat.slug}`}
-              className="group p-6 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex items-start justify-between gap-4"
+              className="group p-6 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex items-start justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -106,7 +106,7 @@ export default async function NicheIndexHubPage() {
                     {cat.title}
                   </h2>
                   {indexedCount > 0 && (
-                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-[#111114] text-zinc-400 border border-white/[0.1]">
+                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-[#0d0d10] text-zinc-400 border border-white/[0.12]">
                       {indexedCount} checked
                     </span>
                   )}

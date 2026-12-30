@@ -54,7 +54,7 @@ export default function BioGraderPage() {
             value={niche}
             onChange={(e) => setNiche(e.target.value)}
             placeholder="e.g., B2B SaaS, Strength Coaching, D2C Skincare"
-            className="w-full px-4 py-2.5 bg-[#09090b] border border-white/[0.14] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+            className="w-full px-4 py-2.5 bg-[#09090b] border border-white/[0.12] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
           />
         </div>
 
@@ -73,7 +73,7 @@ export default function BioGraderPage() {
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             placeholder="Paste your current bio lines here..."
-            className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.14] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+            className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.12] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
           />
         </div>
 
@@ -152,12 +152,12 @@ export default function BioGraderPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.09]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.12]">
           <TrackedAffiliateLink
             partner="beacons"
             href={AFFILIATE_LINKS.beacons}
             placement="bio_grader_tool"
-            className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
+            className="p-4 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
@@ -178,7 +178,7 @@ export default function BioGraderPage() {
             partner="systemeio"
             href={AFFILIATE_LINKS.systemeio}
             placement="bio_grader_tool"
-            className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
+            className="p-4 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
@@ -199,7 +199,7 @@ export default function BioGraderPage() {
             partner="beehiiv"
             href={AFFILIATE_LINKS.beehiiv}
             placement="bio_grader_tool"
-            className="p-4 bg-[#09090b] hover:bg-[#111114] border-r border-b border-white/[0.09] transition-colors flex flex-col justify-between space-y-3"
+            className="p-4 bg-[#09090b] hover:bg-[#0d0d10] border-r border-b border-white/[0.12] transition-colors flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">

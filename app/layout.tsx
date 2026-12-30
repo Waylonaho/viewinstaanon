@@ -45,7 +45,7 @@ export default function RootLayout({
         </Script>
 
         {/* Global Navigation — Sharp Editorial Hairline Bar */}
-        <header className="w-full border-b border-white/[0.09] bg-[#09090b] sticky top-0 z-50 print:hidden">
+        <header className="w-full border-b border-white/[0.12] bg-[#09090b] sticky top-0 z-50 print:hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
             <a href="/" className="flex items-center gap-2.5 group">
               <BrandMark size={24} />

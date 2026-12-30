@@ -48,7 +48,7 @@ export default function OptOutPage() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="@yourusername"
-            className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.14] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+            className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.12] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
           />
         </div>
 

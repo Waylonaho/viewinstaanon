@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
         Last Updated: {new Date().getFullYear()}
       </p>
 
-      <div className="space-y-8 text-zinc-300 text-sm leading-relaxed border-t border-white/[0.09] pt-8">
+      <div className="space-y-8 text-zinc-300 text-sm leading-relaxed border-t border-white/[0.12] pt-8">
         <section>
           <h2 className="text-base font-bold text-zinc-100 mb-2">1. No Instagram Login Needed</h2>
           <p>

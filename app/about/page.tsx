@@ -41,7 +41,7 @@ export default function AboutAndMediaKitPage() {
             </a>
             <a
               href="#methodology"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 border border-white/[0.14] text-xs font-bold uppercase tracking-[0.05em] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 border border-white/[0.12] text-xs font-bold uppercase tracking-[0.05em] transition-colors"
             >
               How We Do the Math
               <ArrowRight className="w-4 h-4" />
@@ -50,26 +50,26 @@ export default function AboutAndMediaKitPage() {
         </div>
 
         {/* Coverage Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.09] mt-10">
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.12] mt-10">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12]">
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Accounts Checked</span>
             <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">500+</span>
             <span className="text-[11px] text-emerald-400 mt-1 block">Public brands &amp; creators</span>
           </div>
 
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12]">
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Categories</span>
             <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">10 Lists</span>
             <span className="text-[11px] text-sky-400 mt-1 block">Fitness, SaaS, Finance, Beauty &amp; more</span>
           </div>
 
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12]">
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Free Tools</span>
             <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">4 Tools</span>
             <span className="text-[11px] text-amber-400 mt-1 block">Compare, Bio Grader, Safe-Zone, Links</span>
           </div>
 
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09]">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12]">
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Instagram Login</span>
             <span className="font-mono text-2xl sm:text-3xl font-bold text-zinc-50 mt-1 block">None</span>
             <span className="text-[11px] text-rose-500 mt-1 block">Public profiles only</span>
@@ -88,29 +88,29 @@ export default function AboutAndMediaKitPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.12]">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] space-y-2">
             <h3 className="text-sm font-bold text-zinc-100">1. Typical views (last 12 posts)</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               One lucky viral Reel can throw off a normal average by 10x. We sort the last 12 video view counts and pick the middle number so you see what a normal post actually gets.
             </p>
           </div>
 
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] space-y-2">
             <h3 className="text-sm font-bold text-zinc-100">2. Rough price per post</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               We multiply typical reach by standard category rates ($22 general brands, $28 fitness/beauty/agencies, $38 finance/B2B software) and adjust slightly for engagement.
             </p>
           </div>
 
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] space-y-2">
             <h3 className="text-sm font-bold text-zinc-100">3. How often they post ads</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               We read recent captions for #ad tags, #partner tags, discount codes, and brand callouts to show what share of their feed is paid promo.
             </p>
           </div>
 
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] space-y-2">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] space-y-2">
             <h3 className="text-sm font-bold text-zinc-100">4. Standout hooks</h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               We compare each post against the account&apos;s usual likes and views to flag posts that jumped 2.2x to 4x+ higher, then break down the opening line that grabbed attention.
@@ -133,8 +133,8 @@ export default function AboutAndMediaKitPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.09]">
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] flex flex-col justify-between space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.12]">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 bg-sky-500/10 text-sky-400 border border-sky-500/30">
                 01 • Account Reports
@@ -154,7 +154,7 @@ export default function AboutAndMediaKitPage() {
             </a>
           </div>
 
-          <div className="p-6 bg-[#111114] border-r border-b border-white/[0.09] flex flex-col justify-between space-y-4">
+          <div className="p-6 bg-[#0d0d10] border-r border-b border-white/[0.12] flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 02 • Comparison Pages
@@ -192,8 +192,8 @@ export default function AboutAndMediaKitPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-white/[0.09]">
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09] flex items-start gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-white/[0.12]">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12] flex items-start gap-3">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-zinc-100">No Trademark Ad Bidding</h3>
@@ -203,7 +203,7 @@ export default function AboutAndMediaKitPage() {
             </div>
           </div>
 
-          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.09] flex items-start gap-3">
+          <div className="p-4 bg-[#09090b] border-r border-b border-white/[0.12] flex items-start gap-3">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-zinc-100">Public Data &amp; Easy Removal</h3>
@@ -214,7 +214,7 @@ export default function AboutAndMediaKitPage() {
           </div>
         </div>
 
-        <div className="p-5 bg-[#09090b] border border-white/[0.09] text-xs text-zinc-300 leading-relaxed space-y-2">
+        <div className="p-5 bg-[#09090b] border border-white/[0.12] text-xs text-zinc-300 leading-relaxed space-y-2">
           <p className="font-mono font-bold text-zinc-100 uppercase tracking-[0.06em] text-[11px]">
             FTC Affiliate Disclosure
           </p>
@@ -226,7 +226,7 @@ export default function AboutAndMediaKitPage() {
           </p>
         </div>
 
-        <div className="pt-4 border-t border-white/[0.09] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-400">
+        <div className="pt-4 border-t border-white/[0.12] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-400">
           <div>
             <strong className="text-zinc-200">Operated by:</strong> Waysales LLC (South Carolina, USA) •{' '}
             <a href="mailto:partners@viewinstaanon.com" className="text-rose-500 hover:underline">

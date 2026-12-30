@@ -53,7 +53,7 @@ export default function RestoreProPage() {
           Restore Your Pro Pass
         </h1>
         <p className="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
-          Already subscribed on another device? Enter the email you used at Stripe checkout to unlock unlimited reports and PDF exports here.
+          Already subscribed on another device? Enter the email you used at Stripe checkout to get unlimited reports and PDF exports here.
         </p>
 
         <form onSubmit={handleVerify} className="space-y-4">
@@ -67,7 +67,7 @@ export default function RestoreProPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.14] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+              className="w-full px-4 py-3 bg-[#09090b] border border-white/[0.12] text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-rose-500"
             />
           </div>
 
@@ -76,7 +76,7 @@ export default function RestoreProPage() {
             disabled={loading}
             className="w-full py-3 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-[0.05em] transition-colors cursor-pointer"
           >
-            {loading ? 'Checking Stripe...' : 'Verify & Unlock Pro'}
+            {loading ? 'Checking Stripe...' : 'Verify My Pro Plan'}
           </button>
         </form>
 

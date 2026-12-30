@@ -9,7 +9,7 @@ export function buildSoftwareAppSchema() {
     operatingSystem: 'Web',
     url: BASE_URL,
     description:
-      'Public Instagram creator vetting, sponsorship saturation analysis, median Reel view tracking, and link-in-bio funnel diagnostics without account login.',
+      'Check any public Instagram account without logging in: engagement rate, how often they post ads, typical Reel views, and where their bio link goes.',
     offers: [
       {
         '@type': 'Offer',
@@ -48,7 +48,7 @@ export function buildAuditProfileSchema(audit: {
     '@type': 'ProfilePage',
     dateModified: audit.updated_at || new Date().toISOString(),
     url: `${BASE_URL}/audit/${handle}`,
-    name: `@${handle} Instagram Engagement, Sponsorship & Reel Analytics`,
+    name: `@${handle} Instagram Report: Engagement, Sponsors & Typical Reel Views`,
     about: {
       '@type': 'Person',
       name: audit.display_name || `@${handle}`,

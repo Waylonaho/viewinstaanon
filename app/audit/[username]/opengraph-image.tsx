@@ -56,7 +56,7 @@ export default async function OgImage({
           color: '#fafafa',
           padding: '64px',
           fontFamily: 'sans-serif',
-          border: '2px solid #27272a',
+          border: '2px solid rgba(255,255,255,0.12)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -79,9 +79,9 @@ export default async function OgImage({
           <div
             style={{
               flex: 1,
-              backgroundColor: '#121215',
-              border: '1px solid #27272a',
-              borderRadius: '20px',
+              backgroundColor: '#0d0d10',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '0px',
               padding: '24px 28px',
               display: 'flex',
               flexDirection: 'column',
@@ -94,9 +94,9 @@ export default async function OgImage({
           <div
             style={{
               flex: 1,
-              backgroundColor: '#121215',
-              border: '1px solid #27272a',
-              borderRadius: '20px',
+              backgroundColor: '#0d0d10',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '0px',
               padding: '24px 28px',
               display: 'flex',
               flexDirection: 'column',
@@ -111,9 +111,9 @@ export default async function OgImage({
           <div
             style={{
               flex: 1,
-              backgroundColor: '#121215',
-              border: '1px solid #27272a',
-              borderRadius: '20px',
+              backgroundColor: '#0d0d10',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '0px',
               padding: '24px 28px',
               display: 'flex',
               flexDirection: 'column',

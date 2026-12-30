@@ -28,7 +28,7 @@ export default async function AuditDirectoryPage() {
           <span className="font-mono text-[11px] uppercase tracking-wider text-rose-400 block mb-2">
             Public Research Index
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.035em] text-zinc-50 mb-3 leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-zinc-50 mb-3 leading-[1.08]">
             Indexed Instagram Reports
           </h1>
           <p className="text-sm text-zinc-400 leading-relaxed">
@@ -38,7 +38,7 @@ export default async function AuditDirectoryPage() {
 
         <a
           href="/"
-          className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold whitespace-nowrap transition self-start sm:self-auto"
+          className="px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold whitespace-nowrap transition self-start sm:self-auto"
         >
           Run New Lookup
         </a>
@@ -49,21 +49,21 @@ export default async function AuditDirectoryPage() {
           <a
             key={item.username}
             href={`/audit/${item.username}`}
-            className="group surface-card surface-card-hover p-5 rounded-2xl flex flex-col justify-between"
+            className="group surface-card surface-card-hover p-5 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-mono font-bold text-zinc-100 text-sm group-hover:text-rose-400 transition">
                   @{item.username}
                 </span>
-                <span className="text-[11px] px-2 py-0.5 rounded bg-white/[0.04] text-zinc-400 border border-white/[0.06] truncate max-w-[140px]">
+                <span className="text-[11px] px-2 py-0.5 bg-white/[0.04] text-zinc-400 border border-white/[0.12] truncate max-w-[140px]">
                   {item.niche || 'Creator'}
                 </span>
               </div>
               <p className="text-xs text-zinc-500 truncate mb-4">{item.display_name}</p>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs">
+            <div className="flex items-center justify-between pt-3 border-t border-white/[0.12] text-xs">
               <span className="text-zinc-400">
                 Audience{' '}
                 <strong className="font-mono text-zinc-200">

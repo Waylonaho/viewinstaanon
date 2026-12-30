@@ -283,7 +283,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           <div className="flex flex-wrap gap-2 print:hidden shrink-0">
             <button
               onClick={handleShare}
-              className="px-3.5 py-2 bg-[#09090b] hover:bg-zinc-900 text-xs font-bold text-zinc-200 flex items-center gap-1.5 border border-white/[0.14] transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-[#09090b] hover:bg-zinc-900 text-xs font-bold text-zinc-200 flex items-center gap-1.5 border border-white/[0.12] transition-colors cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-zinc-400" />
               {copiedLink ? 'Copied' : 'Copy Link'}
@@ -291,7 +291,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
 
             <button
               onClick={handleExportCSV}
-              className="px-3.5 py-2 bg-[#09090b] hover:bg-zinc-900 text-xs font-bold text-zinc-200 flex items-center gap-1.5 border border-white/[0.14] transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-[#09090b] hover:bg-zinc-900 text-xs font-bold text-zinc-200 flex items-center gap-1.5 border border-white/[0.12] transition-colors cursor-pointer"
             >
               {!isPro && <Lock className="w-3 h-3 text-rose-500" />}
               <Download className="w-3.5 h-3.5 text-zinc-400" />
@@ -310,7 +310,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
               onClick={handleForceRefresh}
               disabled={refreshing}
               title="Refresh data"
-              className="p-2 bg-[#09090b] hover:bg-zinc-900 text-zinc-300 border border-white/[0.14] transition-colors cursor-pointer"
+              className="p-2 bg-[#09090b] hover:bg-zinc-900 text-zinc-300 border border-white/[0.12] transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-rose-500' : ''}`} />
             </button>
@@ -318,7 +318,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
         </div>
 
         {/* 6 Metrics Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-8 pt-6 border-t border-white/[0.09]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-8 pt-6 border-t border-white/[0.12]">
           <div>
             <span className="font-mono text-[10px] uppercase text-zinc-500 block">Followers</span>
             <span className="font-mono text-lg sm:text-xl font-bold text-zinc-50 print-dark-text">
@@ -348,7 +348,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
               <span>Ad Posts</span>
               <span className="text-amber-400 font-bold">{adSaturation}%</span>
             </div>
-            <div className="w-full h-2 bg-[#09090b] border border-white/[0.1] overflow-hidden mt-2">
+            <div className="w-full h-2 bg-[#09090b] border border-white/[0.12] overflow-hidden mt-2">
               <div
                 style={{ width: `${adSaturation}%` }}
                 className={`h-full ${
@@ -367,12 +367,12 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
 
         {/* 12-Post Reach Strip */}
         {velocityBars.length > 0 && (
-          <div className="mt-6 pt-5 border-t border-white/[0.08] print:hidden">
+          <div className="mt-6 pt-5 border-t border-white/[0.12] print:hidden">
             <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-500 mb-2.5">
               <span>Last 12 Posts (Green = way above average)</span>
               <span>{velocityBars.length} Posts</span>
             </div>
-            <div className="h-14 flex items-end gap-1.5 bg-[#09090b] border border-white/[0.09] p-2.5">
+            <div className="h-14 flex items-end gap-1.5 bg-[#09090b] border border-white/[0.12] p-2.5">
               {velocityBars.map((bar) => (
                 <div
                   key={bar.shortcode}
@@ -401,13 +401,13 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
             placeholder="e.g., Northstar Media"
             value={agencyName}
             onChange={(e) => setAgencyName(e.target.value)}
-            className="w-full sm:w-64 px-3 py-1.5 bg-[#09090b] border border-white/[0.14] text-xs text-zinc-100 focus:outline-none focus:border-rose-500"
+            className="w-full sm:w-64 px-3 py-1.5 bg-[#09090b] border border-white/[0.12] text-xs text-zinc-100 focus:outline-none focus:border-rose-500"
           />
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex overflow-x-auto border-b border-white/[0.09] mb-6 print:hidden">
+      <div className="flex overflow-x-auto border-b border-white/[0.12] mb-6 print:hidden">
         {(
           [
             { id: 'sponsors', label: `Past Sponsors (${sponsors.length})` },
@@ -419,7 +419,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-3 font-mono text-[11px] uppercase tracking-[0.05em] whitespace-nowrap border-r border-white/[0.09] transition-colors cursor-pointer ${
+            className={`px-4 py-3 font-mono text-[11px] uppercase tracking-[0.05em] whitespace-nowrap border-r border-white/[0.12] transition-colors cursor-pointer ${
               activeTab === tab.id
                 ? 'bg-zinc-100 text-zinc-950 font-bold'
                 : 'bg-[#09090b] text-zinc-400 hover:text-zinc-100'
@@ -441,7 +441,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
           </p>
 
           {sponsors.length === 0 ? (
-            <div className="p-6 bg-[#09090b] border border-white/[0.09] text-center text-xs sm:text-sm text-zinc-400">
+            <div className="p-6 bg-[#09090b] border border-white/[0.12] text-center text-xs sm:text-sm text-zinc-400">
               No #ad tags or discount codes showed up in recent posts. Looks like they mostly share their own stuff or regular posts.
             </div>
           ) : (
@@ -451,11 +451,11 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                 return (
                   <div
                     key={idx}
-                    className={`p-4 bg-[#09090b] border border-white/[0.09] relative ${
+                    className={`p-4 bg-[#09090b] border border-white/[0.12] relative ${
                       locked ? 'select-none overflow-hidden' : ''
                     }`}
                   >
-                    <div className={locked ? 'blur-sm opacity-35' : ''}>
+                    <div className={locked ? 'opacity-35 select-none' : ''}>
                       <div className="flex items-center justify-between mb-2">
                         <span className="font-bold text-zinc-100 text-sm">{sp.brand_or_code}</span>
                         <span className="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/30">
@@ -466,7 +466,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                     </div>
 
                     {locked && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#09090b]/75">
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#0d0d10]">
                         <span className="font-mono text-xs font-bold text-zinc-200 flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 text-rose-500" /> Pro Plan Needed
                         </span>
@@ -488,7 +488,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
             const variations = remixResults[idx] || [];
             return (
               <div key={idx} className="surface-card p-6 relative overflow-hidden">
-                <div className={locked ? 'blur-md opacity-25 select-none' : ''}>
+                <div className={locked ? 'opacity-25 select-none' : ''}>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <span className="font-mono text-xs font-bold px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       {item.multiplier}x their usual views
@@ -503,7 +503,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">{item.why_it_worked}</p>
 
-                  <div className="p-4 bg-[#09090b] border border-white/[0.09] mb-4">
+                  <div className="p-4 bg-[#09090b] border border-white/[0.12] mb-4">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-zinc-500 block mb-1.5">
                       Template You Can Copy
                     </span>
@@ -511,7 +511,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                   </div>
 
                   {!locked && (
-                    <div className="p-4 bg-[#09090b] border border-white/[0.09] space-y-3 print:hidden">
+                    <div className="p-4 bg-[#09090b] border border-white/[0.12] space-y-3 print:hidden">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-zinc-100 flex items-center gap-1.5">
                           <Wand2 className="w-3.5 h-3.5 text-rose-500" />
@@ -520,7 +520,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                         <span className="font-mono text-[10px] text-zinc-500">3 ideas</span>
                       </div>
 
-                      <div className="flex flex-col sm:flex-row border border-white/[0.14] bg-[#111114]">
+                      <div className="flex flex-col sm:flex-row border border-white/[0.12] bg-[#0d0d10]">
                         <input
                           type="text"
                           value={remixNiche[idx] || ''}
@@ -552,7 +552,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                             return (
                               <div
                                 key={vIdx}
-                                className="p-3.5 bg-[#111114] border border-white/[0.09] flex flex-col justify-between space-y-2.5"
+                                className="p-3.5 bg-[#0d0d10] border border-white/[0.12] flex flex-col justify-between space-y-2.5"
                               >
                                 <div className="space-y-1.5">
                                   <div className="flex items-center justify-between gap-2">
@@ -581,7 +581,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                                     On-screen: <span className="font-mono">{v.on_screen_text}</span>
                                   </p>
                                 </div>
-                                <p className="text-[11px] text-zinc-400 border-t border-white/[0.08] pt-2">
+                                <p className="text-[11px] text-zinc-400 border-t border-white/[0.12] pt-2">
                                   CTA: {v.cta_line}
                                 </p>
                               </div>
@@ -594,7 +594,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
                 </div>
 
                 {locked && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#09090b]/85 p-6 text-center">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d10] p-6 text-center">
                     <Lock className="w-5 h-5 text-rose-500 mb-2" />
                     <p className="text-sm font-bold text-zinc-100 mb-1">
                       See every top hook breakdown
@@ -620,13 +620,13 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
       {activeTab === 'funnel' && (
         <div className="surface-card p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 bg-[#09090b] border border-white/[0.09]">
+            <div className="p-5 bg-[#09090b] border border-white/[0.12]">
               <span className="font-mono text-[10px] uppercase text-zinc-500 block mb-1">Where the bio link goes</span>
               <span className="text-lg font-bold text-zinc-100">{funnel.bio_platform || 'Direct Website'}</span>
               <p className="text-xs text-zinc-400 mt-2">Main offer: {funnel.primary_offer || 'Website / Store'}</p>
             </div>
 
-            <div className="p-5 bg-[#09090b] border border-white/[0.09]">
+            <div className="p-5 bg-[#09090b] border border-white/[0.12]">
               <span className="font-mono text-[10px] uppercase text-zinc-500 block mb-1">Auto-DM comment triggers</span>
               {funnel.uses_dm_automation ? (
                 <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm mt-1.5">
@@ -665,7 +665,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
               <p className="text-xs text-zinc-300 leading-relaxed line-clamp-3 mb-4">
                 {post.caption || '(No caption)'}
               </p>
-              <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 pt-3 border-t border-white/[0.08]">
+              <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 pt-3 border-t border-white/[0.12]">
                 <span>
                   {Number(post.likes || 0).toLocaleString()} likes • {Number(post.comments || 0).toLocaleString()} comments
                 </span>
@@ -733,7 +733,7 @@ export default function DossierClient({ audit, relatedAudits }: { audit: any; re
 
       {/* Related Accounts */}
       {relatedAudits.length > 0 && (
-        <section className="mt-16 pt-8 border-t border-white/[0.09] print:hidden">
+        <section className="mt-16 pt-8 border-t border-white/[0.12] print:hidden">
           <h2 className="text-sm font-bold text-zinc-100 mb-4">
             More accounts in {audit.niche || 'this category'}
           </h2>

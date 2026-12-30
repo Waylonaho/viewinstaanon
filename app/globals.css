@@ -4,9 +4,9 @@
 
 :root {
   --bg-canvas: #09090b;
-  --bg-surface: #111114;
+  --bg-surface: #0d0d10;
   --bg-elevated: #16161a;
-  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-hairline: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.22);
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: Arial, Helvetica, sans-serif;

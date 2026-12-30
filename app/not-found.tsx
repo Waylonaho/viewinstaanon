@@ -21,12 +21,12 @@ export default function NotFound() {
         every tool below works on public data, with no Instagram login.
       </p>
 
-      <div className="bg-[#0d0d10] border border-white/[0.12] divide-y divide-white/[0.08]">
+      <div className="bg-[#0d0d10] border border-white/[0.12] divide-y divide-white/[0.12]">
         {QUICK_LINKS.map((link) => (
           <a
             key={link.href}
             href={link.href}
-            className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-[#111114] transition-colors group"
+            className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-[#0d0d10] transition-colors group"
           >
             <span>
               <span className="font-mono text-xs text-zinc-500 block">{link.href}</span>

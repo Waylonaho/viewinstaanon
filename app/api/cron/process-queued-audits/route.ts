@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { sendQueuedAuditReadyEmail } from '@/lib/email-report';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://viewinstaanon.com';
+const BASE_URL = 'https://viewinstaanon.com';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;

@@ -62,7 +62,7 @@ export default function RateLimitLeadCapture({
           <span>{submittedMsg}</span>
         </div>
       ) : (
-        <form onSubmit={handleQueueSubmit} className="flex flex-col sm:flex-row border border-white/[0.16] bg-[#09090b]">
+        <form onSubmit={handleQueueSubmit} className="flex flex-col sm:flex-row border border-white/[0.12] bg-[#09090b]">
           <input
             type="email"
             required
@@ -83,7 +83,7 @@ export default function RateLimitLeadCapture({
 
       {errMsg && <p className="text-xs text-rose-400">{errMsg}</p>}
 
-      <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+      <div className="pt-3 border-t border-white/[0.12] flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
         <span>Or inspect an indexed report now:</span>
         <div className="flex items-center gap-4 font-mono">
           <a href="/audit/hubermanlab" className="text-zinc-300 hover:text-rose-400 underline underline-offset-4">
